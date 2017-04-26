@@ -1,8 +1,21 @@
 # Schema Matching
 
+Schema Matching is the process of finding correspondences between the attributes of two data sources. The result of schema matching is a mapping that allows the transformation of one schema into the other.
+
 ## Label-based schema matching
 Label-based schema matching aligns the attributes of two datasets based on their names (labels).
-1.	Load two datasets from CSV files using the default model
+
+```csv
+scifi1.csv:
+"id","title","studio","movie genre","budget","gross","director","date"
+...
+
+scifi2.csv:
+"id","film title","production studio","genre","cost","earned","dir.","released"
+...
+```
+
+Load the two datasets from CSV files using the default model:
 
 ```java
 // load data
@@ -12,28 +25,41 @@ DataSet<Record, Attribute> data2 = new HashedDataSet<>();
 new CSVRecordReader(0).loadFromCSV(new File("scifi2.csv"), data2);
 ```
 
-2.	Initialise the matching engine and run the label-based schema matching
+Initialise the matching engine and run the label-based schema matching:
 
 ```java
 // Initialize Matching Engine
 MatchingEngine<Record, Attribute> engine = new MatchingEngine<>();
-
+// run the matching
 Processable<Correspondence<Attribute, Record>> correspondences
   = engine.runLabelBasedSchemaMatching(data1.getSchema(), data2.getSchema(), new LabelComparatorJaccard(), 0.5);
 ```
 
-3.	The result is the alignment/mapping represented by correspondences between the attributes
+The result is the alignment/mapping represented by correspondences between the attributes:
 
 ```java
 // print results
 for(Correspondence<Attribute, Record> cor : correspondences.get()) {
-	System.out.println(String.format("'%s' <-> '%s' (%.4f)", cor.getFirstRecord().getName(), cor.getSecondRecord().getName(), cor.getSimilarityScore()));
+  System.out.println(String.format("'%s' <-> '%s' (%.4f)",
+    cor.getFirstRecord().getName(),
+    cor.getSecondRecord().getName(),
+    cor.getSimilarityScore()));
 }
+```
+
+Output:
+
+```
+'title' <-> 'film title' (0,5000)
+'studio' <-> 'production studio' (0,5000)
+'id' <-> 'id' (1,0000)
+'movie genre' <-> 'genre' (0,5000)
 ```
 
 ## Instance-based schema matching
 Instance-based schema matching aligns the attributes of two datasets based on their values.
-1.	Load two datasets from CSV files using the default model
+
+Load two datasets from CSV files using the default model:
 
 ```java
 // load data
@@ -43,14 +69,7 @@ DataSet<Record, Attribute> data2 = new HashedDataSet<>();
 new CSVRecordReader(-1).loadFromCSV(new File("usecase/movie/input/scifi2.csv"), data2);
 ```
 
-2.	Initialise the matching engine
-
-```java
-// Initialize Matching Engine
-MatchingEngine<Record, Attribute> engine = new MatchingEngine<>();
-```
-
-3.	Define a blocker that uses the attribute values to create pairs potentially matching attributes.
+Define a blocker that uses the attribute values to create pairs potentially matching attributes.
 
 ```java
 // define a blocker that uses the attribute values to generate pairs
@@ -60,10 +79,12 @@ InstanceBasedSchemaBlocker<Record, Attribute, MatchableValue> blocker
     new AttributeValueGenerator(data2.getSchema()));
 ```
 
-4.	Define an aggregator that calculates a similarity score based on all matching values between an attribute combination
+Define an aggregator that calculates a similarity score based on all matching values between an attribute combination
 
 ```java
-// to calculate the similarity score, aggregate the pairs by counting and normalise with the number of record in the smaller dataset (= the maximum number of records that can match)
+// to calculate the similarity score, aggregate the pairs by counting
+// and normalise with the number of record in the smaller dataset
+// (= the maximum number of records that can match)
 VotingAggregator<Attribute, MatchableValue> aggregator
   = new VotingAggregator<>(
     false,
@@ -71,15 +92,17 @@ VotingAggregator<Attribute, MatchableValue> aggregator
     0.0);
 ```
 
-5.	Run the instance-based schema matching via the matching engine
+Run the instance-based schema matching via the matching engine
 
 ```java
+// Initialize Matching Engine
+MatchingEngine<Record, Attribute> engine = new MatchingEngine<>();
 // run the matching
 Processable<Correspondence<Attribute, MatchableValue>> correspondences
 = engine.runInstanceBasedSchemaMatching(data1, data2, blocker, aggregator);
 ```
 
-6.	Finally, print the results to the console		
+Finally, print the results to the console		
 
 ```java
 // print results
@@ -91,8 +114,23 @@ for(Correspondence<Attribute, MatchableValue> cor : correspondences.get()) {
 }
 ```
 
+Output:
+```
+'budget' <-> 'cost' (0,0500)
+'id' <-> 'id' (0,7500)
+'director' <-> 'dir.' (0,7500)
+'gross' <-> 'earned' (0,0500)
+'title' <-> 'film title' (0,7500)
+'gross' <-> 'cost' (0,0500)
+'date' <-> 'released' (0,7000)
+'budget' <-> 'earned' (0,0500)
+```
+
 ## Duplicate-based schema matching
-1.	Load two datasets with different schemas and overlapping records.
+
+Duplicate-based schema matching compares the attribute values of known duplicates in the two data sources to infer the attribute mapping. This requires a set of instance correspondences, which can be created by [Identity Resolution](IdentityResolution.md)].
+
+Load two datasets with different schemas and overlapping records:
 
 ```java
 // load data
@@ -102,50 +140,50 @@ DataSet<Record, Attribute> data2 = new HashedDataSet<>();
 new CSVRecordReader().loadFromCSV(new File("usecase/movie/input/scifi2.csv"), data2);
 ```
 
-2.	Create a set of duplicates. For simplicity, assume the duplicates have the same ID value in both datasets.
+Load a set of duplicates:
 
 ```java
-// create duplicates based on the record id (first column in both files)
-LinearCombinationMatchingRule<Record, Attribute> duplicateRule = new LinearCombinationMatchingRule<>(1.0);
-duplicateRule.addComparator((r1,r2,c) -> r1.getValue(data1.getAttribute("0")).equals(r2.getValue(data2.getAttribute("0"))) ? 1.0 : 0.0, 1.0);
+// load duplicates
+Processable<Correspondence<Record, Attribute>> duplicates
+  = Correspondence.loadFromCsv(
+    new File("scifi1_2_scifi2_instance_correspondences.csv"),
+    data1,
+    data2);
 ```
 
-3.	Initialise the matching engine and create the duplicates		
-
-```java
-// Initialize Matching Engine
-MatchingEngine<Record, Attribute> engine = new MatchingEngine<>();
-
-// create the duplicates
-Result<Correspondence<Record, Attribute>> duplicates = engine.runIdentityResolution(data1, data2, null, duplicateRule, new NoBlocker<>());
-```
-
-4.	Define the rule for duplicate-based schema matching. Here, the similarity function only accepts exact matches.		
+Define the rule for duplicate-based schema matching. Here, the similarity function only accepts exact matches.		
 
 ```java
 // define the schema matching rule
-SchemaMatchingRuleWithVoting<Record, Attribute, Attribute> schemaRule = new DuplicateBasedSchemaMatchingRule<>(
+SchemaMatchingRuleWithVoting<Record, Attribute, Attribute> schemaRule
+  = new DuplicateBasedSchemaMatchingRule<>(
+
 	(a1,a2,c) -> {
+    // get both attribute values
 		String value1 = c.getFirstRecord().getValue(a1);
 		String value2 = c.getSecondRecord().getValue(a2);
 
+    // check if they are equal
 		if(value1!=null && value2!=null && value1.equals(value2)) {
 			return 1.0;
 		} else {
 			return 0.0;
 		}
 	}
+
 , 1.0);
 ```
 
-5.	Run the matching with the just defined rule.
+Run the matching with the just defined rule:
 
 ```java
+// Initialize Matching Engine
+MatchingEngine<Record, Attribute> engine = new MatchingEngine<>();
 // Execute the matching
 Result<Correspondence<Attribute, Record>> correspondences = engine.runDuplicateBasedSchemaMatching(data1.getSchema(), data2.getSchema(), duplicates, schemaRule);
 ```
 
-6.	And print the results to the console		
+And print the results to the console:
 
 ```java
 // print results
@@ -156,4 +194,13 @@ cor.getFirstRecord().getName(),
 cor.getSecondRecord().getName(),
 cor.getSimilarityScore()));
 }
+```
+
+Output:
+
+```
+'director' <-> 'dir.' (1,0000)
+'title' <-> 'film title' (1,0000)
+'id' <-> 'id' (1,0000)
+'date' <-> 'released' (1,0000)
 ```
