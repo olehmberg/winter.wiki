@@ -1,5 +1,9 @@
 # Data Fusion
 
+The data fusion method expects datasets in a consolidated schema and correspondences between their records. From these correspondences, groups of records which represent the same entity are collected for each attribute. Such an entity/attribute group then contains all values for this combination from the input datasets. To decide for a final value, a ConflictResolutionFunction is applied to the values.
+
+WInte.r provides a DataFusionEngine, which handles the fusion process. The DataFusionEngine is initialised with a DataFusionStrategy. This strategy defines a ConflictResolutionFunction and an EvaluationRule for each attribute. These functions determine how a final value is chosen from multiple possible values and how it is evaluated.
+
 Load the datasets:
 
 ```java

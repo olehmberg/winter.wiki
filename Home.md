@@ -1,6 +1,4 @@
-# WInte.r Wiki
-
-Welcome to the WInte.r Wiki.
+Welcome to the WInte.r Wiki. The pages in this Wiki introduce the most important concepts and parts of the framework. In addition, code examples provide a guideline how to start a data integration project.
 
 Contents
 - [Data Model](DataModel)

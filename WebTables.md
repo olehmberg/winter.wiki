@@ -1,17 +1,15 @@
-# Web Tables
+Web Tables are tables that were extracted from HTML pages. Large corpora of such tables are provided by the [Web Data Commons (WDC) Project](http://www.webdatacommons.org/webtables/index.html). WInte.r includes parsers for both formats of [Web Tables published by WDC](http://www.webdatacommons.org/webtables/2015/downloadInstructions.html) (CSV and JSON) as well as methods for header detection, data type detection and subject column detection.
 
-Web Tables are tables that were extracted from HTML pages. Large corpora of such tables are provided by the [Web Data Commons (WDC) Project](http://www.webdatacommons.org/webtables/index.html). WInte.r includes parsers for both formats of Web Tables published by WDC (CSV and JSON) as well as methods for header detection, data type detection and subject column detection.
+## Reading / Writing Web Tables
 
-## Reading / Writing Tables
-
-Tables are represented by the `Table` class and can be loaded using a `TableParser`.
+Web Tables are represented by the `Table` class and can be loaded using a `TableParser`.
 
 Reading/Writing a CSV table:
 
 ```java
 // read the table
 CsvTableParser csvParser = new CsvTableParser();
-Table t = csvParser.parseTable(pFilePath);
+Table t = csvParser.parseTable(file);
 // write the table
 CSVTableWriter csvWriter = new CSVTableWriter();
 file = csvWriter.write(t, file);
@@ -22,7 +20,7 @@ Reading/Writing a JSON table:
 ```java
 // read the table
 JsonTableParser jsonParser = new JsonTableParser();		
-Table t = jsonParser.parseTable(pFilePath);
+Table t = jsonParser.parseTable(file);
 // write the table
 JSONTableWriter jsonWriter = new JSONTableWriter();
 file = jsonWriter.write(t, file);

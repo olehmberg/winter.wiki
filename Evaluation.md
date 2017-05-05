@@ -1,4 +1,4 @@
-# Evaluation
+Evaluation is the process of objectively measuring the performance of the data integration process. It consists of defining a Gold Standard, i.e., the perfect result for a subset of the data, running the methods and then comparing the result of the methods to the Gold Standard. WInte.r provides you with implementations to perform such an evaluation, which are described on this page.
 
 ## Defining a Gold Standard for Matching
 Gold standards for matching are simple CSV files that list two record IDs and a boolean flag specifying whether the match is correct or not:
@@ -34,7 +34,7 @@ Performance perf = evaluator.evaluateMatching(correspondences.get(),gs);
 ```
 
 ## Defining a Gold Standard for Data Fusion
-For data fusion, a gold standard is just another dataset. If the fused values are the same as the values in this dataset, they are evaluated as correct. The connection is made via the record IDs in the datasets.
+For data fusion, a gold standard is just another dataset. If the fused values are the same as the values in this dataset (identified by the record ids), they are evaluated as correct. How much variation is allowed is specified by the EvaluationRules in the DataFusionStrategy.
 ```java
 // load the gold standard
 DataSet<Movie, Attribute> gs = new FusableDataSet<>();
@@ -44,6 +44,6 @@ new MovieXMLReader().loadFromXML(new File("fused.xml"), "/movies/movie", gs);
 DataFusionEvaluator<Movie, Attribute> evaluator = new DataFusionEvaluator<>(
   strategy,
   new RecordGroupFactory<Movie, Attribute>());
-  
+
 double accuracy = evaluator.evaluate(fusedDataSet, gs, null);
 ```

@@ -1,4 +1,5 @@
-# Default Data Model
+This page introduces the default data model provided by WInte.r. You can use this model for jump-starting your integration process or even stick to it if you don't have specific requirements to the model.
+
 The default data model provides classes to represent data and metadata with the `Record` resp. `Attribute` classes.
 A `DataSet<Record,Attribute>` represents a collection of `Record`s and can also include a schema, which is a collection of `Attribute`s. These `Record` and `Attribute` classes can be replaced by any custom data model that implements the `Matchable` interface.
 
@@ -11,14 +12,18 @@ The default implementation of a `DataSet` is the `HashedDataSet`, which is a `Pr
 ## Loading a Dataset
 WInte.r provides implementations to load data from CSV and XML files using the default data model:
 
-1.	Reading a CSV file: The `CSVRecordReader` handles the CSV reading for the default data model and assumes that the first row contains the attribute names. You must specify the index of the column that contains the unique identifier in the constructor (if none exists, use -1).
+### CSV
+Reading a CSV file: The `CSVRecordReader` handles the CSV reading for the default data model and assumes that the first row contains the attribute names. You must specify the index of the column that contains the unique identifier in the constructor (if none exists, use -1).
+
 ```java
 // create a dataset
 DataSet<Record, Attribute> data1 = new HashedDataSet<>();
 // load data into the dataset
 new CSVRecordReader(0).loadFromCSV(new File("usecase/movie/input/scifi1.csv"), data1);
 ```
-2.	Reading an XML file: The `XMLRecordReader` handles the XML reading for the default data model and requires a map that assigns an `Attribute` to each XML Tag. Additionally, you must specify the XML tag that contains the record ids and an XPath expression the returns all records from the XML file.
+
+### XML
+Reading an XML file: The `XMLRecordReader` handles the XML reading for the default data model and requires a map that assigns an `Attribute` to each XML Tag. Additionally, you must specify the XML tag that contains the record ids and an XPath expression the returns all records from the XML file.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
