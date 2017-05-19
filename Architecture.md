@@ -47,10 +47,10 @@ There are three types of building blocks: blockers, matching rules and aggregato
 These building blocks can be combined into two basic matcher architectures:
 
 (1)	Rule-based Matching
-![Rule-based Matching](/img/rule_based_matching.png)
+![Rule-based Matching](img/rule_based_matching.png)
 
 (2)	Voting-based Matching
-![Voting-based Matching](/img/voting_based_matching.png)
+![Voting-based Matching](img/voting_based_matching.png)
 
 ## Implemented Blockers:
 **Standard Blocker**: Uses a blocking key generator to define record pairs. One or multiple blocking keys are generated for each record. All records with the same blocking key form a “block”. All possible pairs of records from the same block are created as result.
