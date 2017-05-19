@@ -3,11 +3,91 @@ This page introduces the default data model provided by WInte.r. You can use thi
 The default data model provides classes to represent data and metadata with the `Record` resp. `Attribute` classes.
 A `DataSet<Record,Attribute>` represents a collection of `Record`s and can also include a schema, which is a collection of `Attribute`s. These `Record` and `Attribute` classes can be replaced by any custom data model that implements the `Matchable` interface.
 
+## Records and Attributes
+The `de.uni_mannheim.informatik.dws.winter.model.defaultmodel.Record` class represents records in a dataset. It implements both the `Matchable` and `Fusible` interfaces.
+The record class can manage attributes with atomic values and attributes with lists of values.
+To access values, you need to define attributes and pass them to the `setValue`/`getValue` or `setList`/`getList` methods.
+
+The `de.uni_mannheim.informatik.dws.winter.model.defaultmodel.Attribute` class represents attributes in a dataset. It implements the `Matchable` interface.
+The only data that an attribute has is its name.
+
+```java
+	Attribute name = new Attribute("name");
+	Attribute phoneNumbers = new Attribute("phoneNumbers");
+
+	Record record = new Record("record1");
+	record.setValue(name, "the name of the entity");
+	record.setList(phoneNumbers, Arrays.toList(
+		new String[] {
+			"001",
+			"002",
+			"003"
+		}));
+
+	System.out.println(String.format("Name: %s", record.getValue(name)));
+	for(String pn : record.getList(phoneNumbers)) {
+		System.out.println(pn);
+	}
+```
+
+```
+Output:
+	Name: the name of the entity
+	001
+	002
+	003
+```
+
+## Collections
+
 All collections in WInte.r implement the `Processable` interface, which enables a replaceable processing archtecture behind the matching and fusion methods. The default implementation of a `Processable` is `ProcessableCollection`, which uses a single-threaded processing model. For multi-threaded processing, load your data into a `ParallelProcessableCollection`.
+
+To access the elements in a `Processable` use the `get()` function, which returns a java `Collection`.
+
+```java
+Processable<String> myProcessable = new ProcessableCollection<>();
+myProcessable.add("a");
+myProcessable.add("bb");
+myProcessable.add("ccc");
+for(String element : myProcessable.get()) {
+	System.out.println(element);
+}
+```
+```
+Output:
+	a
+	bb
+	ccc
+```
+
+**Note**: All implementations in WInte.r use the methods defined in `Processable` to manipulate data. If you need to optimise for performance, you should consider defining you own `Processable` with custom implementations of the processing operations.
+
+```java
+Processable<String> myProcessable = new ProcessableCollection<>();
+myProcessable.add("a");
+myProcessable.add("bb");
+myProcessable.add("ccc");
+myProcessable.add("a");
+myProcessable.add("bb");
+myProcessable.add("ccc");
+String result = myProcessable
+				.distinct()
+				.filter((s)->s.length()>1)
+				.take(1)
+				.firstOrNull();
+System.out.println(result);
+```
+```
+Output:
+	bb
+```
+
+## Datasets
 
 The default implementation of a `DataSet` is the `HashedDataSet`, which is a `ProcessableCollection` and hence uses single-threaded processing. Analogously, the `ParallelHashedDataSet` is a `ParallelProcessableCollection` and uses multi-threaded processing.
 
-**Note**: All implementations in WInte.r use the methods defined in `Processable` to manipulate data. If you need to optimise for performance, you should consider defining you own `Processable` with custom implementations of the processing operations.
+Datasets can store records and metadata, i.e., attributes.
+To access the metadata, use the `getSchema()` function, which returns another dataset with the metadata (you could actually manage another level of metadata by calling `getSchema()` on the metadataset).
 
 ## Loading a Dataset
 WInte.r provides implementations to load data from CSV and XML files using the default data model:
