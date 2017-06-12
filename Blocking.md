@@ -15,7 +15,9 @@ Both extend the `StandardBlocker`, but have less type parameters which makes the
 
 An example can be seen in the use-case example `de.uni_mannheim.informatik.dws.winter.usecase.movies.Movies_IdentityResolution_Main`.
 
-### Value-based Blocker
+The standard blocker can receive additional correspondences to generate the blocking key or to be forwarded to the matching rule. A typical scenario is that the result of schema matching, i.e., schema correspondences, are used for identity resolution. In this case, the schema correspondences are added to every generated pair as causal correspondences. These correspondences are then available in the matching rule that is executed after the blocker.
+
+## Value-based Blocker
 The value-based blocker is a variaton of the standard blocker. It assumes that the blocking keys are the values from the records, using the `MatchableValue` class.
 The implementation of the standard blocker is provided by the `ValueBasedBlocker` class. It implements both the the `SingleDataSetBlocker` and the `CrossDataSetBlocker` interface.
 When generating pairs, causal correspondences are added for all matching values with the number of matches for each value as similarity score.
