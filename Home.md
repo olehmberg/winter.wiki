@@ -10,9 +10,8 @@ The WInte.r framework comprises a model and implementations for various data int
 Contents
 - [Data Model](DataModel)
 - [Web Tables](WebTables)
-- [Framework Architecture](Architecture)
-- [Blocking](Blocking)
 - [Matching](Matching)
+  - [Blocking](Blocking)
   - [Schema Matching](SchemaMatching)
   - [Identity Resolution](IdentityResolution)
 - [Data Fusion](DataFusion)
