@@ -1,14 +1,17 @@
-This page introduces the default data model provided by WInte.r. You can use this model for jump-starting your integration process or even stick to it if you don't have specific requirements to the model.
 
-The default data model provides classes to represent data and metadata with the `Record` resp. `Attribute` classes.
-A `DataSet<Record,Attribute>` represents a collection of `Record`s and can also include a schema, which is a collection of `Attribute`s. These `Record` and `Attribute` classes can be replaced by any custom data model that implements the `Matchable` interface.
+WInte.r does not require any specific data model for its operations. All methods implemented in the MatchingEngine expect objects implementing the Matchable interface, and the DataFusionEngine methods expect objects implementing the Fusable interface.
+For a quick start, you can use the default model, which has pre-implemented readers of CSV and XML files.
+The default model provides simple classes to represent [Attribute](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/defaultmodel/Attribute.html)s and [Record](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/defaultmodel/Record.html)s.
+
+In general, records are loaded into a [DataSet](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/DataSet.html), which contains records and their schema, represented by attributes.
+Two implementations of a dataset are already provided: the [HashedDataSet](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/HashedDataSet.html) and the [ParallelHashDataSet](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/ParallelHashedDataSet.html).
 
 ## Records and Attributes
-The `de.uni_mannheim.informatik.dws.winter.model.defaultmodel.Record` class represents records in a dataset. It implements both the `Matchable` and `Fusible` interfaces.
+The [Record](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/defaultmodel/Record.html) class represents records in a dataset. It implements both the `Matchable` and `Fusible` interfaces.
 The record class can manage attributes with atomic values and attributes with lists of values.
 To access values, you need to define attributes and pass them to the `setValue`/`getValue` or `setList`/`getList` methods.
 
-The `de.uni_mannheim.informatik.dws.winter.model.defaultmodel.Attribute` class represents attributes in a dataset. It implements the `Matchable` interface.
+The [Attribute](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/defaultmodel/Attribute.html) class represents attributes in a dataset. It implements the `Matchable` interface.
 The only data that an attribute has is its name.
 
 ```java
@@ -40,7 +43,7 @@ Output:
 
 ## Collections
 
-All collections in WInte.r implement the `Processable` interface, which enables a replaceable processing archtecture behind the matching and fusion methods. The default implementation of a `Processable` is `ProcessableCollection`, which uses a single-threaded processing model. For multi-threaded processing, load your data into a `ParallelProcessableCollection`.
+All collections in WInte.r implement the [Processable](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/processing/Processable.html) interface, which enables a replaceable processing archtecture behind the matching and fusion methods. The default implementation of a `Processable` is [ProcessableCollection](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/processing/ProcessableCollection.html), which uses a single-threaded processing model. For multi-threaded processing, load your data into a [ParallelProcessableCollection](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/processing/parallel/ParallelProcessableCollection.html).
 
 To access the elements in a `Processable` use the `get()` function, which returns a java `Collection`.
 
@@ -84,7 +87,7 @@ Output:
 
 ## Datasets
 
-The default implementation of a `DataSet` is the `HashedDataSet`, which is a `ProcessableCollection` and hence uses single-threaded processing. Analogously, the `ParallelHashedDataSet` is a `ParallelProcessableCollection` and uses multi-threaded processing.
+The default implementation of a [DataSet](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/DataSet.html) is the [HashedDataSet](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/HashedDataSet.html), which is a `ProcessableCollection` and hence uses single-threaded processing. Analogously, the [ParallelHashedDataSet](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/ParallelHashedDataSet.html) is a `ParallelProcessableCollection` and uses multi-threaded processing.
 
 Datasets can store records and metadata, i.e., attributes.
 To access the metadata, use the `getSchema()` function, which returns another dataset with the metadata (you could actually manage another level of metadata by calling `getSchema()` on the metadataset).
@@ -93,7 +96,7 @@ To access the metadata, use the `getSchema()` function, which returns another da
 WInte.r provides implementations to load data from CSV and XML files using the default data model:
 
 ### CSV
-Reading a CSV file: The `CSVRecordReader` handles the CSV reading for the default data model and assumes that the first row contains the attribute names. You must specify the index of the column that contains the unique identifier in the constructor (if none exists, use -1).
+Reading a CSV file: The [CSVRecordReader](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/defaultmodel/CSVRecordReader.html) handles the CSV reading for the default data model and assumes that the first row contains the attribute names. You must specify the index of the column that contains the unique identifier in the constructor (if none exists, use -1).
 
 ```java
 // create a dataset
@@ -103,7 +106,7 @@ new CSVRecordReader(0).loadFromCSV(new File("usecase/movie/input/scifi1.csv"), d
 ```
 
 ### XML
-Reading an XML file: The `XMLRecordReader` handles the XML reading for the default data model and requires a map that assigns an `Attribute` to each XML Tag. Additionally, you must specify the XML tag that contains the record ids and an XPath expression the returns all records from the XML file.
+Reading an XML file: The [XMLRecordReader](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/defaultmodel/XMLRecordReader.html) handles the XML reading for the default data model and requires a map that assigns an `Attribute` to each XML Tag. Additionally, you must specify the XML tag that contains the record ids and an XPath expression the returns all records from the XML file.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>

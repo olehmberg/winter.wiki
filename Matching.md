@@ -1,23 +1,3 @@
-This page gives an overview of the different components of the WInte.r framework and introduces its overall architecture.
-
-The WInte.r framework comprises a model and implementations for various data integration tasks. The general workflow of an end-to-end data integration process looks like the following.
--	Load the data into dataset objects
--	Apply schema matching to get correspondences between attributes
--	Apply identity resolution to get correspondences between records
--	Transform the data into a consolidated schema using the correspondences between the attributes
--	Use the correspondences between the records to perform data fusion and create one consolidated dataset
-
-# Data Model
-WInte.r does not require any specific data model for its operations. All methods implemented in the MatchingEngine expect objects implementing the Matchable interface, and the DataFusionEngine methods expect objects implementing the Fusable interface.
-For a quick start, you can use the default model, which has pre-implemented readers of CSV and XML files.
-The default model provides simple classes to represent [Attribute](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/defaultmodel/Attribute.html)s and [Record](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/defaultmodel/Record.html)s.
-
-In general, records are loaded into a [DataSet](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/DataSet.html), which contains records and their schema, represented by attributes.
-Two implementations of a dataset are already provided: the [HashedDataSet](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/HashedDataSet.html) and the [ParallelHashDataSet](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/ParallelHashedDataSet.html).
-
-
-# Matching
-
 For Schema Matching and Identity Resolution, the [MatchingEngine](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/matching/MatchingEngine.html) facade provides a starting point for many common operations. The following Figure gives an overview of the rule-based matching process:
 
 ![Matching Overview](img/matching_overview.png)
@@ -84,29 +64,3 @@ These building blocks can be combined into two basic matcher architectures:
 **[CorrespondenceAggregator](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/matching/aggregators/CorrespondenceAggregator.html)**: Aggregates the scores of correspondences in the same group. Possible Configurations: Sum, Count, Average, Voting
 
 **[TopKAggregator](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/matching/aggregators/TopKAggregator.html)**: Filters out all but the k correspondences with the highest similarity per group.
-
-# Data Fusion
-The data fusion process can be executed with the [DataFusionEngine](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/DataFusionEngine.html). The following Figure illustrates the process:
-
-![Data Fusion Overview](img/fusion_overview.png)
-
-The data fusion method expects datasets in a consolidated schema and correspondences between their records.
-The correspondences can be loaded into a [CorrespondenceSet](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/CorrespondenceSet.html).
-From these correspondences, groups of records which represent the same entity are collected for each attribute.
-Such an entity/attribute group then contains all values for this combination from the input datasets.
-To decide for a final value, a ConflictResolutionFunction is applied to the values.
-The DataFusionEngine is initialised with a [DataFusionStrategy](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/DataFusionStrategy.html). This strategy defines a [ConflictResolutionFunction](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/conflictresolution/ConflictResolutionFunction.html) and an [EvaluationRule](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/EvaluationRule.html) for each attribute. These functions determine how a final value is chosen from multiple possible values and how it is evaluated.
-
-## Implemented Conflict Resolution Functions
-
-- [Voting](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/conflictresolution/Voting.html): Applies majority voting to the values
-- [ClusteredVote](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/conflictresolution/ClusteredVote.html): Clusters all values using the provided similarity measure and returns the centroid of the largest resulting cluster
-- [Intersection](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/conflictresolution/list/Intersection.html): Creates the intersection of all values (applicable if values are sets)
-- [IntersectionKSources](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/conflictresolution/list/IntersectionKSources.html): Creates a set of all values that are included in at least k input values (applicable if values are sets)
-- [Union](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/conflictresolution/list/Union.html): Creates the union of all values (applicable if values are sets)
-- [FavourSources](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/conflictresolution/meta/FavourSources.html): Returns the value from the source with the highest score (as defined by the user)
-- [MostRecent](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/conflictresolution/meta/MostRecent.html): Returns the value from the source that is most recent (as defined by the user)
-- [Average](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/conflictresolution/numeric/Average.html): Returns the average of all values (numeric)
-- [Median](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/conflictresolution/numeric/Median.html): Returns the median of all values (numeric)
-- [LongestString](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/conflictresolution/string/LongestString.html): Returns the longest value by character count (strings)
-- [ShortestString](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/datafusion/conflictresolution/string/ShortestString.html): Returns the shortest value by character count (strings)
