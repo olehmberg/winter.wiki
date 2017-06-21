@@ -74,8 +74,6 @@ gsTraining.loadFromCSVFile(new File("usecase/movie/goldstandard/gs_academy_award
 
 2.	In a next step the classifier needs to be choosen. Winter uses the machine learning algorithms provided by [WEKA](http://www.cs.waikato.ac.nz/ml/weka/index.html). Therefore a couple of variants exist to initialize a classifier for the matching rule. Please check out the [Weka classifier´s documentation](http://weka.sourceforge.net/doc.dev/weka/classifiers/Classifier.html) to understand the classifier and the options you can choose from.
 
-Plain vanilla
-
 ```java
 // create a matching rule & provide classifier, options
 String tree = "J48"; // new instance of tree
@@ -83,38 +81,6 @@ String options[] = new String[1];
 options[0] = "-U";
 
 WekaMatchingRule<Movie, Attribute> matchingRule = new WekaMatchingRule<>(0.8, tree, options);
-```
-
-A meta-classifier and a base-classifier
-
-```java
-// create a matching rule + provide classifier, options
-String adaBoost = "AdaBoostM1";
-String metaOptions[] = new String[2];
-metaOptions[0] = "-P";
-metaOptions[1] = "90";
-String tree = "J48";
-String baseOptions[] = new String[1];
-baseOptions[0] = "-U";
-
-WekaMatchingRule<Movie, Attribute> matchingRule = new WekaMatchingRule<>(0.8, adaBoost, tree, metaOptions, baseOptions);
-```
-
-One meta-classifier and multiple base-classifiers
-
-```java
-// create a matching rule + provide classifier, options
-String vote = "Vote";
-String metaOptions[] = new String[1];
-metaOptions[0] = "";
-String baseClassifiers[] = new String[2];
-baseClassifiers[0] =	"J48";
-baseClassifiers[1] =	"SimpleLogistic";
-String baseOptions[][] = new String[2][1];
-baseOptions[0][0] = "-U";
-baseOptions[1][0] = "";
-
-WekaMatchingRule<Movie, Attribute> matchingRule = new WekaMatchingRule<>(0.8, vote, baseClassifiers, metaOptions, baseOptions);
 ```
 
 3.	Additionally a forward or a backward selection can be applied to improve the feature subset selection. Both selections are performed inside a 10-fold cross-validation to provide solid results.
