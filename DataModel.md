@@ -104,6 +104,27 @@ DataSet<Record, Attribute> data1 = new HashedDataSet<>();
 // load data into the dataset
 new CSVRecordReader(0).loadFromCSV(new File("usecase/movie/input/scifi1.csv"), data1);
 ```
+If no header row is available, a mapping can be provided to connect an attribute to a column.
+
+```java
+// generate mapping
+Map<String, Attribute> columnMappingITunes = new HashMap<>();
+
+columnMappingITunes.put("1", iTunesSong.PAGE);
+columnMappingITunes.put("2", iTunesSong.URI0);
+columnMappingITunes.put("3", iTunesSong.URI1);
+columnMappingITunes.put("4", iTunesSong.URI2);
+columnMappingITunes.put("5", iTunesSong.URI3);
+columnMappingITunes.put("6", iTunesSong.POSITION);
+columnMappingITunes.put("7", iTunesSong.NAME);
+columnMappingITunes.put("8", iTunesSong.ARTIST);
+columnMappingITunes.put("9", iTunesSong.TIME);
+
+// load data
+DataSet<Record, Attribute> dataITunes = new HashedDataSet<>();
+new CSVRecordReader(0, columnMappingITunes).loadFromCSV(new File("usecase/itunes/input/itunes.csv"),
+				dataITunes);
+```
 
 ### XML
 Reading an XML file: The [XMLRecordReader](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/model/defaultmodel/XMLRecordReader.html) handles the XML reading for the default data model and requires a map that assigns an `Attribute` to each XML Tag. Additionally, you must specify the XML tag that contains the record ids and an XPath expression the returns all records from the XML file.
