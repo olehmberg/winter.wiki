@@ -45,7 +45,7 @@ matchingRule.addComparator(new MovieDateComparator10Years());
 matchingRule.addComparator(new MovieDirectorComparatorJaccard());		
 ```
 
-Besides these dedicated Movie comparators, more general Record Comparators are included in this, which can be used to be more flexible.
+Besides these dedicated Movie comparators, more general Record Comparators are available to provide more flexibility.
 
 5.	After creating a blocker for the Rule based identity resolution the matching rule needs to be trained.
 
