@@ -1,5 +1,3 @@
-## Learning Matching Rules
-
 Instead of defining the matching rule by ourselves, we use machine learning to train a classifier, which matches the entries.
 
 
