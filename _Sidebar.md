@@ -5,5 +5,6 @@ Contents
   - [Blocking](Blocking)
   - [Schema Matching](SchemaMatching)
   - [Identity Resolution](IdentityResolution)
+  - [Learning Matching Rules](Learning-Matching-Rules)
 - [Data Fusion](DataFusion)
 - [Evaluation](Evaluation)
