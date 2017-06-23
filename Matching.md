@@ -1,4 +1,4 @@
-For Schema Matching and Identity Resolution, the [MatchingEngine](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/matching/MatchingEngine.html) facade provides a starting point for many common operations. The following Figure gives an overview of the rule-based matching process:
+For [Schema Matching](../SchemaMatching) and [Identity Resolution](../IdentityResolution), the [MatchingEngine](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/matching/MatchingEngine.html) facade provides a starting point for many common operations. The following Figure gives an overview of the rule-based matching process:
 
 ![Matching Overview](img/matching_overview.png)
 
