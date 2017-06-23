@@ -1,4 +1,4 @@
-Schema Matching is the process of finding correspondences between the attributes of two data sources. The result of schema matching is a mapping that allows the transformation of one schema into the other. This page shows examples for the different pre-implement methods introduced in the [Matching](../Matching) Section.
+Schema Matching is the process of finding correspondences between the attributes of two data sources. The result of schema matching is a mapping that allows the transformation of one schema into the other. This page shows examples for the different pre-implemented methods introduced in the [Matching](../Matching) Section.
 
 ## Label-based schema matching
 Label-based schema matching aligns the attributes of two datasets based on their names (labels).
