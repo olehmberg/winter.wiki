@@ -1,4 +1,4 @@
-Identity resolution methods (also known as data matching or record linkage methods) identify records that describe the same real-world entity. This page introduces the different pre-implement methods and building blocks.
+Identity resolution methods (also known as data matching or record linkage methods) identify records that describe the same real-world entity. This page shows examples for the different pre-implemented methods introduced in the [Matching](../Matching) Section.
 
 ## Rule-based identity resolution
 
