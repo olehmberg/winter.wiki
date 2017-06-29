@@ -13,7 +13,7 @@ Different or additional attributes can be used for creating the XML files.
 
 Each event is required to have a URI and at least one label. Events are not required to have any location. But if they do, these locations are required to have a URI and at least one label as well. All other attribute (date, coordinates, same) can be used zero, one, or multiple times for events and locations.
 
-An example of the XML file with one event having all possible attributes looks like the following:
+An example XML file with one event having all possible attributes looks like the following:
 
     <events>
      <event uri="http://dbpedia.org/resource/Battle_of_Bouvines">
