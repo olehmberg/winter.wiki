@@ -8,12 +8,12 @@ The WInte.r framework comprises a data model and methods for various data integr
 5.	Use the correspondences between the records to perform data fusion and create one consolidated dataset
 
 Contents
-- [Data Model](../DataModel)
-- [Web Tables](../WebTables)
-- [Matching](../Matching)
-  - [Blocking](../Blocking)
-  - [Schema Matching](../SchemaMatching)
-  - [Identity Resolution](../IdentityResolution)
-  - [Learning Matching Rules](../Learning-Matching-Rules)
-- [Data Fusion](../DataFusion)
-- [Evaluation](../Evaluation)
+- [Data Model](../wiki/DataModel)
+- [Web Tables](../wiki/WebTables)
+- [Matching](../wiki/Matching)
+  - [Blocking](../wiki/Blocking)
+  - [Schema Matching](../wiki/SchemaMatching)
+  - [Identity Resolution](../wiki/IdentityResolution)
+  - [Learning Matching Rules](../wiki/Learning-Matching-Rules)
+- [Data Fusion](../wiki/DataFusion)
+- [Evaluation](../wiki/Evaluation)
