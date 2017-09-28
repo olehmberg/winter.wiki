@@ -4,14 +4,14 @@ WInte.r provides services for value type detection. As a proof for its accuracy,
 # Test results
 
 ## Integer
-Total number of examples: 1000
-Correctly parsed examples: 936
-Accuracy: 0.936
+Total number of examples: 1000 \n
+Correctly parsed examples: 936 \n
+Accuracy: 0.936 \n
 
 ## Date
-Total number of examples: 48
-Correctly parsed examples: 36
-Accuracy: 0.8125
+Total number of examples: 48 \n
+Correctly parsed examples: 36 \n
+Accuracy: 0.8125 \n
 
 
 An overview of all results can be found in file. (baseline.xlsx)
