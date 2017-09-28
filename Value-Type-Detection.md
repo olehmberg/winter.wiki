@@ -11,11 +11,11 @@ Correctly parsed examples: 936
 Accuracy: 0.936
 
 ## Date
-Total number of examples: 48
+Total number of examples: 49
 
-Correctly parsed examples: 36
+Correctly parsed examples: 49
 
-Accuracy: 0.8125
+Accuracy: 1
 
 
 An overview of all results can be found in file. (baseline.xlsx)
