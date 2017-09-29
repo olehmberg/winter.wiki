@@ -1,5 +1,5 @@
 # Approach
-WInte.r provides services for value type detection. As a evaluation for its accuracy, this wiki page provides an overview of the value type detectors performance on this [test dataset](https://github.com/olehmberg/winter/blob/ValueTypeDetection/winter-framework/testdata/ValueTypeDetection/baseline.xlsx). All values in this test data set were manually annotaed to evaluate the performance.
+WInte.r provides services for value type detection. As a evaluation for its accuracy, this wiki page provides an overview of the value type detectors performance on this [test dataset](https://github.com/olehmberg/winter/blob/ValueTypeDetection/winter-framework/testdata/ValueTypeDetection/triples.csv). All values in this test data set were manually annotaed to evaluate the performance.
 
 # Test results
 
