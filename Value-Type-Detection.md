@@ -4,8 +4,8 @@ WInte.r provides services for value type detection. As an evaluation for its acc
 # Process descirption
 1. The necessary integer/date values were extracted manually from the [test dataset](https://github.com/olehmberg/winter/blob/ValueTypeDetection/winter-framework/testdata/ValueTypeDetection/triples.csv) and gathered [here](https://github.com/olehmberg/winter/blob/ValueTypeDetection/winter-framework/testdata/ValueTypeDetection/baseline.xlsx).
 2. A baseline was created by manually transforming the data and using regex expressions to interpret the extracted values.
-3. The choosen values were loaded, interpreted by the (TypeConverter)[https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/preprocessing/datatypes/TypeConverter.html]'s typeValue method.
-4. The (TypeConverter)[https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/preprocessing/datatypes/TypeConverter.html]'s results were transfered back into the [baseline excel](https://github.com/olehmberg/winter/blob/ValueTypeDetection/winter-framework/testdata/ValueTypeDetection/baseline.xlsx) to obtain the following final test results. 
+3. The choosen values were loaded, interpreted by the [TypeConverter](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/preprocessing/datatypes/TypeConverter.html)'s typeValue method.
+4. The [TypeConverter](https://olehmberg.github.io/winter/javadoc/de/uni_mannheim/informatik/dws/winter/preprocessing/datatypes/TypeConverter.html)'s results were transfered back into the [baseline excel](https://github.com/olehmberg/winter/blob/ValueTypeDetection/winter-framework/testdata/ValueTypeDetection/baseline.xlsx) to obtain the following final test results. 
 
 # Test results
 
