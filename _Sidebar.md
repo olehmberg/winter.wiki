@@ -8,4 +8,4 @@ Contents
   - [Learning Matching Rules](Learning-Matching-Rules)
 - [Data Fusion](DataFusion)
 - [Evaluation](Evaluation)
-- [Event and Result Logging](Event and Result Logging)
+- [Event and Result Logging](Event-and-Result-Logging)
