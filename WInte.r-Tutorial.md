@@ -351,11 +351,11 @@ From the extended result logging (logging level 'trace'), we know that the recor
 |LinearCombinationMatchingRule|academy_awards_4529|actors_2|0.5|
 
 |comparatorName | record1Value | record2Value | record1PreprocessedValue | record2PreprocessedValue | similarity | postproccesedSimilarity |
-| ------------- | ------------- |------------- | ------------- | ------------- |------------- | ------------- | ------------- |------------- |------------- |
+| ------------- | ------------- |------------- | ------------- | ------------- |------------- | ------------- | 
 MovieDateComparator2Years | 1928-01-01T00:00|1930-01-01T00:00|1928-01-01T00:00|1930-01-01T00:00|0.0|0.0|
 
 | comparatorName | record1Value | record2Value | record1PreprocessedValue | record2PreprocessedValue | similarity | postproccesedSimilarity |
-| ------------- | ------------- |------------- | ------------- | ------------- |------------- | ------------- | ------------- |------------- |------------- |
+| ------------- | ------------- |------------- | ------------- | ------------- |------------- | ------------- | 
 MovieTitleComparatorLevenshtein | Coquette | Coquette | Coquette | Coquette |1.0|1.0|
 
 
