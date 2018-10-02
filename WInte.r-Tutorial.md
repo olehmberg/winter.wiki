@@ -8,22 +8,22 @@ The complete source code of the tutorial is found in the folder [use case / movi
 
 The tutorial is structured as follows:
 
-1. [Overview of the Datasets](#Overview-of-the-Datasets)
-2. [Define Data Model and Load Data](#Define-Data-Model-and-Load-Data)
-3. [Identity Resolution](#Identity-Resolution)
-    1. [Creating a Matching Rule](#Creating-a-Matching-Rule)
-    2. [Running the Identity Resolution](#Running-the-Identity-Resolution)
-	3. [Creating a Gold Standard for Identity Resolution](#Creating-a-Gold-Standard-for-Identity-Resolution)
-    4. [Evaluating the Matching Result](#Evaluating-the-Matching-Result)
-	6. [Adjusting the Matching Rule](#Adjusting-the-Matching-Rule)
-    5. [Learning a Matching Rule](#Learning-a-Matching-Rule)
-    7. [Using Blocking to Reduce the Runtime](#Using-Blocking-to-Reduce-the-Runtime)
-4. [Data Fusion](#Data-Fusion)
-    1. [Loading and Inspecting the Data and Correspondences](#Loading-and-Inspecting-the-Data-and-Correspondences)
-    2. [Creating a Data Fusion Strategy](#Creating-a-Data-Fusion-Strategy)
-    3. [Creating a Gold Standard for Data Fusion](#Creating-a-Gold-Standard-for-Data-Fusion)
-	4. [Evaluating the Data Fusion Strategy](#Evaluating-the-Data-Fusion-Strategy)
-	5. [Adjusting the Data Fusion Strategy](#Adjusting-the-Data-Fusion-Strategy)
+1. [Overview of the Datasets](#overview-of-the-datasets)
+2. [Define Data Model and Load Data](#define-data-model-and-load-data)
+3. [Identity Resolution](#identity-resolution)
+    1. [Creating a Matching Rule](#creating-a-matching-rule)
+    2. [Running the Identity Resolution](#running-the-identity-resolution)
+	3. [Creating a Gold Standard for Identity Resolution](#creating-a-gold-standard-for-identity-resolution)
+    4. [Evaluating the Matching Result](#evaluating-the-matching-result)
+	5. [Adjusting the Matching Rule](#adjusting-the-matching-rule)
+    6. [Learning a Matching Rule](#learning-a-matching-rule)
+    7. [Using Blocking to Reduce the Runtime](#using-blocking-to-reduce-the-runtime)
+4. [Data Fusion](#data-fusion)
+    1. [Loading and Inspecting the Data and Correspondences](#loading-and-inspecting-the-data-and-correspondences)
+    2. [Creating a Data Fusion Strategy](#creating-a-data-fusion-strategy)
+    3. [Creating a Gold Standard for Data Fusion](#creating-a-gold-standard-for-data-fusion)
+	4. [Evaluating the Data Fusion Strategy](#evaluating-the-data-fusion-strategy)
+	5. [Adjusting the Data Fusion Strategy](#adjusting-the-data-fusion-strategy)
 
 
 # Running the Tutorial Code
@@ -213,7 +213,7 @@ Detailed information about the similarity metrics is found on the [wiki page abo
 After defining the comparators and adding them to the matching rule, we can instantiate a [`MatchingEngine`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/matching/MatchingEngine.java) and pass the two data sets as well as the matching rule to the method `runIdentityResolution(...)` of the matching engine. 
 We also create a blocker that makes sure only movies from the same decade are compared by the matching rule. 
 This prevents the calculation of all possible pairs of records and hence drastically reduces the runtime.
-Details about blocking are explained in the [Using Blocking to Reduce the Runtime](#Using-Blocking-to-Reduce-the-Runtime) Section later in this tutorial.
+Details about blocking are explained in the [Using Blocking to Reduce the Runtime](#using-blocking-to-reduce-the-runtime) Section later in this tutorial.
 
 ```java
 // Initialize Matching Engine
