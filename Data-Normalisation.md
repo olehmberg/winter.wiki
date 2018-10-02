@@ -14,7 +14,8 @@ All value normalisations can be executed using the [ValueNormalizer](https://git
 
 ```java
 ValueNormalizer valueNormalizer = new ValueNormalizer();
-Double value = (Double) valueNormalizer.normalize("1.5 thousand km", DataType.numeric, UnitCategoryParser.getUnitCategory("Distance"));
+Double value = (Double) valueNormalizer.normalize("1.5 thousand km", 
+                         DataType.numeric, UnitCategoryParser.getUnitCategory("Distance"));
 ```
 In this data value normalization example, the data value `1.5 thousand km` is normalized to the value `1,500,000`, which represents the original value in the base unit `metre`. First the data value's quantity `thousand` is detected, which results in a multiplication of the numeric value by `1,000`. Then the unit `km` is recognized, which results in another multiplication by `1,000` when converting the numeric value to the base unit `metre`. Afterwards, the quantity and unit are removed from the original value and a double-precision floating point number (Java's `Double` type) is returned.
 
@@ -95,7 +96,8 @@ protected void readLine(File file, int rowNumber, String[] values, DataSet<Count
 		...
 			
 		// convert data type and normalise value
-		Object area = valueNormalizer.normalize(values[3], DataType.numeric, UnitCategoryParser.getUnitCategory("Area"));
+		Object area = valueNormalizer.normalize(values[3], DataType.numeric,
+                                          UnitCategoryParser.getUnitCategory("Area"));
 		if (area != null) {
 			r.setArea((Double) area);
 		}
@@ -120,7 +122,7 @@ This setup results in a dataset with normalised formats, units and quantities fo
 ## Default Data Model with Type Detection
 
 In both scenarios using the default model, the data first has to be loaded into a dataset.
-Please check the [Data Model page in this wiki for a detailed explanation on how to load a dataset into WInte.r utilizing the default data model](https://github.com/olehmberg/winter/wiki/DataModel#loading-a-dataset).
+Please check the [Data Model page in this wiki for a detailed explanation on how to load a dataset into WInte.r utilizing the default data model](https://github.com/olehmberg/winter/wiki/Data-Model#loading-a-dataset).
 
 
 ```java	
@@ -137,7 +139,7 @@ To trigger the data set normalization, pass the data set and the [PatternbasedTy
 new DataSetNormalizer<Record>().normalizeDataset(dataCountry, new PatternbasedTypeDetector());
 ```
 
-This setup results in a dataset with normalised formats, units and quantities for the `Population`, `Area`, `SpeedLimit`, and `DateLatestConstitution` columns. Nevertheless, this is a default model, hence the columns headers are not detected. Please refer to the [wiki page on Data Models](https://github.com/olehmberg/winter/wiki/DataModel) for further details:
+This setup results in a dataset with normalised formats, units and quantities for the `Population`, `Area`, `SpeedLimit`, and `DateLatestConstitution` columns. Nevertheless, this is a default model, hence the columns headers are not detected. Please refer to the [wiki page on Data Models](https://github.com/olehmberg/winter/wiki/Data-Model) for further details:
 
 | countries.csv_Col0 | countries.csv_Col1                        | countries.csv_Col2  | countries.csv_Col3        | countries.csv_Col4 | countries.csv_Col5 |
 |----|-----------------------------|-------------|-------------|------------|------------------------|
