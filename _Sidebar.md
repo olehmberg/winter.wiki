@@ -1,6 +1,6 @@
 Contents
-- [Data Model](DataModel)
-  - [Data Normalisation](DataNormalisation)
+- [Data Model](Data-Model)
+  - [Data Normalisation](Data-Normalisation)
   - [Web Tables](WebTables)
 - [Matching](Matching)
   - [Similarity Measures](SimilarityMeasures)
