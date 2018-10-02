@@ -14,7 +14,7 @@ All value normalisations can be executed using the [ValueNormalizer](https://git
 
 ```java
 ValueNormalizer valueNormalizer = new ValueNormalizer();
-Double value = (Double) valueNormalizer.normalize("1.5 thousand km", DataType.numeric, UnitCategoryParser.getUnitCategory("Length"));
+Double value = (Double) valueNormalizer.normalize("1.5 thousand km", DataType.numeric, UnitCategoryParser.getUnitCategory("Distance"));
 ```
 In this data value normalization example, the data value `1.5 thousand km` is normalized to the value `1,500,000`, which represents the original value in the base unit `metre`. First the data value's quantity `thousand` is detected, which results in a multiplication of the numeric value by `1,000`. Then the unit `km` is recognized, which results in another multiplication by `1,000` when converting the numeric value to the base unit `metre`. Afterwards, the quantity and unit are removed from the original value and a double-precision floating point number (Java's `Double` type) is returned.
 
@@ -117,7 +117,7 @@ This setup results in a dataset with normalised formats, units and quantities fo
 | 4  | People's Republic of China  | 1.4E9    | 9.596961E12 | 120.0       | 1982-12-04T00:00       |
 | 5  | Russian Federation          | 1.4452E8  | 1.7098246E13 | 130.0       | 1993-12-12T00:00       |
 
-## Data Model with Type Detection
+## Default Data Model with Type Detection
 
 In both scenarios using the default model, the data first has to be loaded into a dataset.
 Please check the [Data Model page in this wiki for a detailed explanation on how to load a dataset into WInte.r utilizing the default data model](https://github.com/olehmberg/winter/wiki/DataModel#loading-a-dataset).
@@ -126,7 +126,7 @@ Please check the [Data Model page in this wiki for a detailed explanation on how
 ```java	
 // load data
 DataSet<Record, Attribute> dataCountry = new HashedDataSet<>();
-new CSVRecordReader(0, columnMappingCountry).loadFromCSV(new File("usecase/country/input/countries.csv"), dataCountry);
+new CSVRecordReader(0).loadFromCSV(new File("usecase/country/input/countries.csv"), dataCountry);
 ```
 
 Normalisation for a complete data set instead of single values can be performed with the [DataSetNormalizer](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/model/defaultmodel/preprocessing/DataSetNormalizer.java) class. Additionally, WInte.r provides the [PatternbasedTypeDetector](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/webtables/detectors/PatternbasedTypeDetector.java), which can detect data types and units of measurement for a dataset using a large range of regular expressions.
