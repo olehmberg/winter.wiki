@@ -304,7 +304,7 @@ F1: 		0.7949
 
 These results do not satisfy our expectation. Fortunately, WInte.r supports us in improving them.
 
-In order to find out what went wrong, we can enable the [extended event logging](Event-and-Result-Logging.md) by changing the logging level from 'default' to 'trace'.
+In order to find out what went wrong, we can enable the [extended event logging](Event-and-Result-Logging) by changing the logging level from 'default' to 'trace'.
 
 ```java
 private static final Logger logger = WinterLogManager.activateLogger("trace");
@@ -323,7 +323,7 @@ This information gives us a starting point for the analysis of the errors and fo
 ...
 ```
 
-For more details on the event logging, please visit the [wiki page on event logging](Event-and-Result-Logging.md).
+For more details on the event logging, please visit the [wiki page on event logging](Event-and-Result-Logging).
 
 Now we know which gold standard pairs were missed and which wrong correspondences were created by the matching rule. 
 To find the reason for the wrong matching, we want to analyse the application of the matching rule in detail. 
@@ -391,7 +391,7 @@ Recall: 	0.8723
 F1: 		0.9011
 ```
 
-For more details on the result logging for matching rules, please visit the [wiki page on result logging](Event-and-Result-Logging.md).
+For more details on the result logging for matching rules, please visit the [wiki page on result logging](Event-and-Result-Logging).
 To execute the identity resolution with the changed comparators, please run the [`Movies_Tutorial_IdentityResolution_Step03`](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/Movies_Tutorial_IdentityResolution_Step03.java) class.
 
 ## Learning a Matching Rule
@@ -497,7 +497,7 @@ Now we can check in detail which matches we could not cover with this approach a
 
 Please visit the [wiki page on Learning Matching Rules](https://github.com/olehmberg/winter/wiki/Learning-Matching-Rules) for further information on this topic.
 
-Please visit the [wiki page on RapidMiner Integration](RapidMiner-Integration.md) for further information on how to use external tools such as RapidMiner for learning matching rules.
+Please visit the [wiki page on RapidMiner Integration](RapidMiner-Integration) for further information on how to use external tools such as RapidMiner for learning matching rules.
 
 For executing the rule learning yourself and evaluating the learned rule, please run the [`Movies_Tutorial_IdentityResolution_Step04`](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/Movies_Tutorial_IdentityResolution_Step04.java) file.
 
@@ -586,7 +586,7 @@ Using this blocking key generator, we can further speed up the identity resoluti
 Nevertheless, a more fine-grained blocking key may have a negative impact on the overall matching result, because some actually matching pairs may not end up in the same block and thus not be compared. 
 Hence, we recommend to measure the recall (or a least the number of correspondences) of different blocking algorithms with multiple settings to reach satisfying results.
 
-Please visit the [wiki page on result logging](Event-and-Result-Logging.md) for more information on how to use the reporting about blocking.
+Please visit the [wiki page on result logging](Event-and-Result-Logging) for more information on how to use the reporting about blocking.
 
 Please visit the [wiki page on blocking](https://github.com/olehmberg/winter/wiki/Blocking) for further information.
 
@@ -888,7 +888,7 @@ Please execute the [`Movies_Tutorial_DataFusion_Step03`](https://github.com/oleh
 ## Adjusting the Data Fusion Strategy
 
 Before adjusting our data fusion strategy, we have to analyse how we can improve our data fusion strategy.
-Hence, in a first step we can change the logging level from 'default' to 'trace' to retrieve a more detailed log. Please visit the [wiki page on event logging](Event-and-Result-Logging.md) for further details on this topic.
+Hence, in a first step we can change the logging level from 'default' to 'trace' to retrieve a more detailed log. Please visit the [wiki page on event logging](Event-and-Result-Logging) for further details on this topic.
 
 ```java
 private static final Logger logger = WinterLogManager.activateLogger("trace");
