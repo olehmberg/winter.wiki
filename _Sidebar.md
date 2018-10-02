@@ -12,4 +12,4 @@ Contents
 - [Data Fusion](DataFusion)
 - [Evaluation](Evaluation)
 - [Event and Result Logging](Event-and-Result-Logging)
-- [Tutorial: Movie Data Integration](Movies-use-case)
+- [Tutorial: Movie Data Integration](Tutorial-Movies-Use-Case)
