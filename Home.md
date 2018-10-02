@@ -1,4 +1,4 @@
-Welcome to the WInte.r Wiki. The pages in this Wiki introduce the most important concepts and parts of the framework. In addition, code examples provide a guideline how to start a data integration project.
+Welcome to the WInte.r Wiki. The pages in this Wiki introduce the most important concepts and parts of the framework. In addition, the [WInte.r Tutorial](WInte.r-Tutorial) provides a set-by-step explanation of the framework along a complete data integration project..
 
 The WInte.r framework comprises a data model and methods for various data integration tasks. The general workflow of an end-to-end data integration process looks like the following.
 1.	Load the data into dataset objects
