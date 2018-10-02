@@ -51,11 +51,11 @@ The following table provides an overview of the supported units and their unit c
 
 Two code examples on how to use the [ValueNormalizer](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/preprocessing/datatypes/ValueNormalizer.java) can be found in the [Country use-case](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/countries/) folder. The examples show how data normalization is apploed to a country data set during the loading of the data set.
 
-1. The [user-defined data model approach](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/countries/DataNormalization_CityModel) provides the user with an additional layer of abstraction.
-2. The [default data model approach with data type detection](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/countries/DataNormalization_DefaultModel) denotes a light-weighted implementation suitable for rapid prototyping including a user-specific type detector.
+1. The [user-defined data model approach](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/countries/DataNormalization_CountryModel.java) provides the user with an additional layer of abstraction.
+2. The [default data model approach with data type detection](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/countries/DataNormalization_DefaultModel.java) denotes a light-weighted implementation suitable for rapid prototyping including a user-specific type detector.
 
 
-In all examples, the following input from [Countries.csv](https://github.com/olehmberg/winter/blob/master/winter-usecases/usecase/city/input/countries.csv) is normalised:
+In all examples, the following input from [Countries.csv](https://github.com/olehmberg/winter/blob/master/winter-usecases/usecase/country/input/countries.csv) is normalised:
 
 | Index | Name                        | Population     | Area            | Speed Limit | Date Latest Constitution |
 |-------|-----------------------------|----------------|-----------------|-------------|--------------------------|
