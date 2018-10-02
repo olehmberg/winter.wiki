@@ -205,7 +205,7 @@ public class MovieTitleComparatorJaccard implements Comparator<Movie, Attribute>
 The [`TokenizingJaccardSimilarity`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/string/TokenizingJaccardSimilarity.java) class defines a similarity measure, which takes as input two strings and returns the Jaccard similarity of these two strings based on word tokens. 
 
 WInte.r provides a wide range of different similarity metrics for strings, dates, numbers, as well as lists. 
-Detailed information about the similarity metrics is found on the [wiki page about similarity measures](SimilarityMeasures.md).
+Detailed information about the similarity metrics is found on the [wiki page about similarity measures](SimilarityMeasures).
 
 
 ## Running the Identity Resolution
