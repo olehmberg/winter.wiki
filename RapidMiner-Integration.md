@@ -25,7 +25,8 @@ As a matching rule may contain multiple comparators, the header of the comparato
 
 ```java
 // Export Training Data
-matchingRule.exportTrainingData(dataAcademyAwards, dataActors, gsTest, new File                      ("usecase/movie/output/optimisation/academy_awards_2_actors_features.csv"));
+matchingRule.exportTrainingData(dataAcademyAwards, dataActors, gsTest, new File
+               ("usecase/movie/output/optimisation/academy_awards_2_actors_features.csv"));
 ```
 
 # Train Model in RapidMiner
