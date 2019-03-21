@@ -15,6 +15,7 @@ Contents
   - [Similarity Measures](SimilarityMeasures)
   - [Blocking](Blocking)
   - [Schema Matching](SchemaMatching)
+  - [Duplicate Detection](DuplicateDetection)
   - [Identity Resolution](IdentityResolution)
   - [Learning Matching Rules](Learning-Matching-Rules)
     - [RapidMiner Integration](RapidMiner-Integration)

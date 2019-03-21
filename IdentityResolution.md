@@ -1,4 +1,4 @@
-Identity resolution methods (also known as data matching or record linkage methods) identify records that describe the same real-world entity. This page shows examples for the different pre-implemented methods introduced in the [Matching](../Matching) Section.
+Identity resolution methods (also known as data matching or record linkage methods) identify records that describe the same real-world entity. 
 
 ## Rule-based identity resolution
 
@@ -39,7 +39,7 @@ Blocker<Movie, Attribute> blocker = new StandardBlocker<Movie, Attribute>(
 MatchingEngine<Movie, Attribute> engine = new MatchingEngine<>();
 
 // Execute the matching
-Result<Correspondence<Movie, Attribute>> correspondences = engine.runIdentityResolution(dataAcademyAwards, dataActors, null, matchingRule, blocker);
+Processable<Correspondence<Movie, Attribute>> correspondences = engine.runIdentityResolution(dataAcademyAwards, dataActors, null, matchingRule, blocker);
 ```
 
 5.	To see how good our result is, we apply the built-in evaluation methods.
@@ -50,12 +50,12 @@ MatchingGoldStandard gsTest = new MatchingGoldStandard();
 gsTest.loadFromCSVFile(new File("gs_academy_awards_2_actors_v2.csv"));
 
 // evaluate the result
-MatchingEvaluator<Movie, Attribute> evaluator = new MatchingEvaluator<Movie, Attribute>(true);
+MatchingEvaluator<Movie, Attribute> evaluator = new MatchingEvaluator<Movie, Attribute>();
 Performance perfTest = evaluator.evaluateMatching(correspondences.get(),gsTest);
 
 // print the evaluation result
 System.out.println("Academy Awards <-> Actors");
-System.out.println(String.format(						"Precision: %.4f\nRecall: %.4f\nF1: %.4f",
+System.out.println(String.format("Precision: %.4f\nRecall: %.4f\nF1: %.4f",
 	perfTest.getPrecision(), perfTest.getRecall(),perfTest.getF1()));
 ```
 
