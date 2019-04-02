@@ -141,7 +141,7 @@ new MovieXMLReader().loadFromXML(new File("usecase/movie/input/actors.xml"), "/m
 
 # Identity Resolution
 
-During identity resolution, the records of two datasets are compared using a matching rule. 
+During identity resolution, the records of two datasets are compared using a matching rule (finding duplicates in a single dataset is very similar and called [Duplicate Detection](https://github.com/olehmberg/winter/wiki/DuplicateDetection)). 
 The rule decides whether two records likely describe the same real-world entity or not. 
 The result of the identity resolution step is a set of correspondences containing the IDs of the matching record pairs. 
 
