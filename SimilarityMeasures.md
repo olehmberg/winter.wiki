@@ -54,3 +54,7 @@ Users can implement any similarity measure by extending this class, but WInte.r 
 - **Year Similarity**: The class [`YearSimilarity`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/date/YearSimilarity.java) divides the absolute difference in years between two dates and divides it by a user-specified maximum difference.
 
 - **WeightedDateSimilarity**: The class [`WeightedDateSimilarity`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/date/WeightedDateSimilarity.java) calculates a weighted average of the similarity between two dates' day, month, and year part. The weights are specified by the user.
+
+## Geo Coordinate Similarity
+
+- **Geo Coordinate Similarity**: The class [`GeoCoordinateSimilarity`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/geo/GeoCoordinateSimilarity.java) calculates the similarity of two geo coordinates based on the distance in km between them. If the distance exceeds the maximum distance, the similarity is 0.

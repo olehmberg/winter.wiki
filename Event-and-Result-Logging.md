@@ -32,7 +32,7 @@ The used log levels are defined as follows:
 
 private static final Logger logger = WinterLogManager.activateLogger("default");
 ```
-The activated logger is used by all components except for the [ProgressReporter](https://github.com/olehmberg/winter/blob/master/docs/javadoc/de/uni_mannheim/informatik/dws/winter/utils/ProgressReporter.html)of the WInte.r framework to track events. The events created by the [ProgressReporter](https://github.com/olehmberg/winter/blob/master/docs/javadoc/de/uni_mannheim/informatik/dws/winter/utils/ProgressReporter.html) class only inform about the progress of the current task (e.g. 10%). Hence, a user may not be interested in this information after the execution of the data integration process, thus the [ProgressReporter](https://github.com/olehmberg/winter/blob/master/docs/javadoc/de/uni_mannheim/informatik/dws/winter/utils/ProgressReporter.html) uses the dedicated console logger "progress" to allow a separation of these log messages.
+The activated logger is used by all components except for the [ProgressReporter](https://github.com/olehmberg/winter/blob/master/docs/javadoc/de/uni_mannheim/informatik/dws/winter/utils/ProgressReporter.html) of the WInte.r framework to track events. The events created by the [ProgressReporter](https://github.com/olehmberg/winter/blob/master/docs/javadoc/de/uni_mannheim/informatik/dws/winter/utils/ProgressReporter.html) class only inform about the progress of the current task (e.g. 10%). Hence, a user may not be interested in this information after the execution of the data integration process, thus the [ProgressReporter](https://github.com/olehmberg/winter/blob/master/docs/javadoc/de/uni_mannheim/informatik/dws/winter/utils/ProgressReporter.html) uses the dedicated console logger "progress" to allow a separation of these log messages.
 
 The configuration of the predefined logging options can be found in the [log4j2.xml](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/resources/log4j2.xml) file, which is customizable as described by the [log4j2 reference](https://logging.apache.org/log4j/2.x/manual/configuration.html). If you define your own [log4j2.xml](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/resources/log4j2.xml) file, please pass the file path of the [log4j2.xml](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/resources/log4j2.xml) file to the Java Virtual Machine via the following system property:
 
@@ -138,11 +138,11 @@ As a matching rule may contain multiple comparators, the header of the comparato
 | LinearCombinationMatchingRule  | academy_awards_2370  | actors_110 | 0.0  | 0 | ... | ... |... | 
 | ...  | ...  | ...| ...  | ...| ...  |... | 
 
-**Before adding the comparators to the matching rule** and running the identity resolution, the user has to activate the result logging via the method `collectDebugData()`. As inputs the method needs a path to the designated log file and a maximum size of the log to prevent a buffer overflow.
+**Before adding the comparators to the matching rule** and running the identity resolution, the user has to activate the result logging via the method `activateDebugReport()`. As inputs the method needs a path to the designated log file and a maximum size of the log to prevent a buffer overflow.
 
 ```java
 // collect debug data
-matchingRule.collectDebugData
+matchingRule.activateDebugReport
 ("usecase/movie/output/debugResultsMatchingRule.csv", 1000);
 ```
 
@@ -155,7 +155,7 @@ gsTest.loadFromCSVFile(new File(
 		"usecase/movie/goldstandard/gs_academy_awards_2_actors_v2.csv"));
 
 // collect debug data  
-matchingRule.collectDebugData
+matchingRule.activateDebugReport
 ("usecase/movie/output/debugResultsMatchingRule.csv", 1000, gsTest);
 ```
 
@@ -163,22 +163,54 @@ After the execution of the identity resolution, the result are written into two 
 
 ## Data Fusion
 
-Different fusion strategies may be promising for resolving data conflicts. In order to allow the user to detect the best strategy in his or her case, WInte.r has the capability to provide for each group of fused values the corresponding values and the finally chosen value. Thereby the impact of each fusion strategy becomes visible to the designer of the integration process, which allows him or her to fine-tune the fusion strategy.
+Different fusion strategies may be promising for resolving data conflicts. 
+In order to allow the user to detect the best strategy in his or her case, WInte.r has the capability to provide for each group of fused values the corresponding values and the finally chosen value. 
+Thereby, the impact of each fusion strategy becomes visible to the designer of the integration process, which allows him or her to fine-tune the fusion strategy.
 
-The result log contains for each group of fusible values a unique identifier, the corresponding values and the fused value. The unique identifier *ValueIDS* is defined by the attributes name and a list of identifiers of the fused records. The *Values* are a list of all fused values. Based on this list of values the *FusedValue* is selected by the fusion strategy:
+For data fusion the results are logged on attribute and on record level.
+The result log on attribute level contains for each group of fusible values a unique identifier, the corresponding values and the fused value. 
+The unique identifier *ValueIDS* is defined by the *AttributeName* and a list of identifiers of the fused records (*RecordIDS*). 
+The *Values* are a list of all attribute values of the group. 
+Based on this list of values the *FusedValue* is selected by the fusion strategy. 
+To evaluate the fusable values the *Consistency* is provided.
+If a goldstandard is supplied, the columns *IsCorrect* and *CorrectValue* indicate if the *FusedValue* is correct and provide the correct value.
 
-| ValueIDS | Values | FusedValue |
-| ------------- | ------------- |------------- |
-| Title-{academy_awards_2625, actors_34}  | {Two Women, Two Women}  | Two Women |
-| Director-{academy_awards_3000, golden_globes_2217}  | {Elia Kazan, Elia Kazan}  | Elia Kazan |
-| ...  | ...  | ...|
 
-**Before adding different attribute fusers to the fusion strategy** and running the data fusion, the user has to activate this feature by trigger the method `collectDebugData()`. As inputs the method needs a path to the designated log file and a maximum size of the log to prevent a buffer overflow.
+| AttributeName | Consistency | ValueIDS                                          | RecordIDS                              | Values                                   | FusedValue         | IsCorrect | CorrectValue       |
+|---------------|-------------|---------------------------------------------------|----------------------------------------|------------------------------------------|--------------------|-----------|--------------------|
+| Title         | 1           | Title-{academy_awards_4081+actors_12}             | academy_awards_4081+actors_12          | {Gone with the Wind, Gone With the Wind} | Gone with the Wind | TRUE      | Gone with the Wind |
+| Director      | 1           | Director-{academy_awards_3305+golden_globes_2263} | academy_awards_3305+golden_globes_2263 | {William Wyler, William Wyler}           | William Wyler      |           |                    |
+| ..            | ..          | ..                                                | ..                                     | ...                                      | ...                | ...       | ...                |
+
+For the result log on record level the attribute level log is grouped by record.
+The fused record is identified by the *RecordIDS* of the individual records.
+For each attribute the *Consistency* and *Values* are provided.
+To evaluate a complete record, the *AverageConsistency* across all attributes is calculated.
+
+| RecordIDS                     | AverageConsistency | Title-Consistency | Title-Values                     | Actors-Consistency | Actors-Values                                                                                                | Director-Consistency | Director-Values   | Date-Consistency | Date-Values                          |
+|-------------------------------|--------------------|-------------------|----------------------------------|--------------------|--------------------------------------------------------------------------------------------------------------|----------------------|-------------------|------------------|--------------------------------------|
+| academy_awards_4207+actors_10 | 0.75               | 1                 | {The Good Earth, The Good Earth} | 1                  | {\[\[Actor: Luise Rainer / null / null\]\],\[\[Actor: Luise Rainer /   1910-01-01T00:00 / Germany\]\]}    | 1                    | {Sidney Franklin} | 0                | {1937-01-01T00:00,1938-01-01T00:00} |
+| academy_awards_4020+actors_13 | 0.75               | 1                 | {Kitty Foyle, Kitty Foyle}       | 1                  | {\[\[Actor: Ginger Rogers / null / null\]\],\[\[Actor: Ginger Rogers   / 1911-01-01T00:00 / Missouri\]\]} | 1                    | {Sam Wood}        | 0                | {1940-01-01T00:00,1941-01-01T00:00} |
+
+**Before adding different attribute fusers to the fusion strategy** and running the data fusion, the user has to activate this feature by trigger the method `activateDebugReport()`. As inputs the method needs a path to the designated log file and a maximum size of the log to prevent a buffer overflow.
 
 ```java
 // collect debug results
-strategy.collectDebugData
+strategy.activateDebugReport
 ("usecase/movie/output/debugResultsDatafusion.csv", 1000);
 ```
 
-After the execution of the data fusion step, the results are written into the log file.
+To additionally add ground truth information from the goldstandard to the results log, load and pass the goldstandard when activating the debug data collection:
+
+```java
+// load the gold standard (test set)
+DataSet<Movie, Attribute> gsTest = new FusibleHashedDataSet<>();
+    new MovieXMLReader().loadFromXML(new File("usecase/movie/goldstandard/fused.xml"), "/movies/movie", gs);
+
+// collect debug data  
+strategy.activateDebugReport
+("usecase/movie/output/debugResultsDatafusion.csv", 1000, gsTest);
+```
+
+
+After the execution of the data fusion step, the results are written into two result log files - one on attribute level and one on record level.
