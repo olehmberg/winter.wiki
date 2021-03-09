@@ -35,7 +35,9 @@ Users can implement any similarity measure by extending this class, but WInte.r 
 
 - **Levenshtein Similarity**: The class [`LevenshteinSimilarity`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/string/LevenshteinSimilarity.java) calculates a relative similarity value based on the Levenshtein edit distance by dividing the edit distance by the number of characters in the longest of both strings.
 
-- **Maximum Of Token Containment**: The class [`MaximumOfTokenContainment`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/string/MaximumOfTokenContainment.java) tokenises strings, calcualtes the size of intersection of the token sets of both strings divided by the size of the token set of either string, and returns the maximum of both values.
+- **Maximum Of Token Containment**: The class [`MaximumOfTokenContainment`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/string/MaximumOfTokenContainment.java) tokenises strings, calculates the size of intersection of the token sets of both strings divided by the size of the token set of either string, and returns the maximum of both values.
+
+- **TF-IDF Cosine Similarity**: The class [`TFIDFCosineSimilarity`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/string/TFIDFCosineSimilarity.java) tokenises strings based on a user-defined [`TokenGenerator`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/string/generator/TokenGenerator.java), computes the term frequency-inverse document frequencies of the two token sets and calculates then the cosine similarity of the TF-IDF vector spaces. 
 
 ## Numeric Similarity
 
