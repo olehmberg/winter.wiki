@@ -67,7 +67,7 @@ Winter provides various pre-implemented Matching Rules.
 
 #### Linear Combination Matching Rule
 
-The [LinearCombinationMatchingRule](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/matching/rules/LinearCombinationMatchingRule.java) uses a weighted linear combination of the attribute similarities for the matching.
+The [`LinearCombinationMatchingRule`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/matching/rules/LinearCombinationMatchingRule.java) uses a weighted linear combination of the attribute similarities for the matching.
 If the aggregated similarity of the presented correspondence exceeds the defined threshold, the correspondence is seen as a match.
 To calculate the attribute similarities, comparators are added to the matching rule along with an associated weight.
 
@@ -81,10 +81,10 @@ matchingRule.addComparator(new MovieTitleComparatorLevenshtein(), 0.8);
 
 #### Linear Combination Matching Rule with Penalty
 
-The [LinearCombinationMatchingRuleWithPenalty](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/matching/rules/LinearCombinationMatchingRuleWithPenalty.java) uses a weighted linear combination of the attribute similarities for the matching.
+The [`LinearCombinationMatchingRuleWithPenalty`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/matching/rules/LinearCombinationMatchingRuleWithPenalty.java) uses a weighted linear combination of the attribute similarities for the matching.
 If the aggregated similarity of the presented correspondence exceeds the defined threshold, the correspondence is seen as a match.
 To calculate the attribute similarities, comparators are added to the matching rule along with an associated weight.
-The [LinearCombinationMatchingRuleWithPenalty](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/matching/rules/LinearCombinationMatchingRuleWithPenalty.java) can deal with missing values.
+The [`LinearCombinationMatchingRuleWithPenalty`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/matching/rules/LinearCombinationMatchingRuleWithPenalty.java) can deal with missing values.
 If a comparator reports a missing value to the matching rule, the weights of this comparator are redistributed to all other comparators and the aggregated similarity is reduced by a defined penalty.
 This penalty is assigned to the comparator, when the comparator is added to the matching rule.
 
@@ -98,7 +98,7 @@ matchingRule.addComparator(new MovieTitleComparatorLevenshtein(), 0.8, 0.0);
 
 #### Learnable Weka Matching Rule
 
-The [WekaMatchingRule](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/matching/rules/WekaMatchingRule.java) learns a matching rule based on the attribute similarities.
+The [`WekaMatchingRule`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/matching/rules/WekaMatchingRule.java) learns a matching rule based on the attribute similarities.
 For the attribute similarities various comparators are added to the matching rule.
 Among these attribute similarities a classifier learns to choose the relevant ones for matching.
 The learning algorithms used inside the matching rule are provided by [WEKA](http://www.cs.waikato.ac.nz/ml/weka/index.html).

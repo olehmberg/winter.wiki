@@ -367,20 +367,20 @@ Given 0.5/0.5 weighting of the two comparators, the low date similarity leads to
 For executing the identity resolution including extended logging and debug reporting yourself, please run the [`Movies_Tutorial_IdentityResolution_Step02`](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/Movies_Tutorial_IdentityResolution_Step02.java) class.
 After running the code, you find the debug file in the folder `usecase/movie/output/`.
 
-## Adjusting the Matching Rule
+## Adjusting weights of the Matching Rule
 
 Our error analysis has shown us that we have a problem with the weights that are used to aggregate the similarity scores.
 Therefore, we decide to reduce the weight of the [`MovieDateComparator2Years`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/MovieDateComparator10Years.java) to 0.3 and to increase the weight of the [`MovieTitleComparatorJaccard`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/MovieTitleComparatorJaccard.java) to 0.7. 
 
 ```java
-.
+
 // create a matching rule
 LinearCombinationMatchingRule<Movie, Attribute> matchingRule = new LinearCombinationMatchingRule<>(0.7);
-.
+
 // add comparators
 matchingRule.addComparator(new MovieDateComparator2Years(), 0.3);
 matchingRule.addComparator(new MovieTitleComparatorJaccard(), 0.7);
-.
+
 ```
 
 Doing this improves the overall results to:
@@ -394,6 +394,38 @@ F1: 		0.9011
 
 For more details on the result logging for matching rules, please visit the [wiki page on result logging](Event-and-Result-Logging).
 To execute the identity resolution with the changed comparators, please run the [`Movies_Tutorial_IdentityResolution_Step03`](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/Movies_Tutorial_IdentityResolution_Step03.java) class.
+
+## Deal with Missing Values
+
+During data profiling we see that the attribute actors of both data sets has a lot of missing values.
+Despite the missing values the attribute actors can be beneficial if the attribute is filled.
+We decide to add the comparator [`MovieActorMissingValueComparator`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/MovieActorMissingValueComparator.java) with a weight of 0.1 and decrease the weight of the [`MovieTitleComparatorJaccard`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/MovieTitleComparatorJaccard.java) to 0.6.
+To deal with missing values we use the [`LinearCombinationMatchingRuleWithPenalty`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/LinearCombinationMatchingRuleWithPenalty.java) instead of the [`LinearCombinationMatchingRule`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/matching/rules/LinearCombinationMatchingRule.java).
+If the comparator [`MovieActorMissingValueComparator`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/MovieActorMissingValueComparator.java) reports a missing value for the attribute actor, the [`LinearCombinationMatchingRuleWithPenalty`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/LinearCombinationMatchingRuleWithPenalty.java) distributes the weight of the comparator to the other comparators and penalises the aggregated similarity score by the defined penalty of 0.05.
+
+```java
+
+// create a matching rule
+LinearCombinationMatchingRuleWithPenalty<Movie, Attribute> matchingRule = new LinearCombinationMatchingRuleWithPenalty<>(0.7);
+
+// add comparators
+matchingRule.addComparator(new MovieDateComparator2Years(), 0.3, 0.0);
+matchingRule.addComparator(new MovieTitleComparatorJaccard(), 0.6, 0.0);
+matchingRule.addComparator(new MovieActorMissingValueComparator(), 0.1, 0.05);
+
+```
+
+Doing this improves the overall results to:
+
+```
+Academy Awards <-> Actors
+Precision: 	1.0000
+Recall: 	0.8723
+F1: 		0.9318
+```
+
+To execute the identity resolution with the changed comparators, please run the [`Movies_Tutorial_IdentityResolution_Step04`](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/Movies_Tutorial_IdentityResolution_Step04.java) class.
+
 
 ## Learning a Matching Rule
 
@@ -500,7 +532,7 @@ Please visit the [wiki page on Learning Matching Rules](https://github.com/olehm
 
 Please visit the [wiki page on RapidMiner Integration](RapidMiner-Integration) for further information on how to use external tools such as RapidMiner for learning matching rules.
 
-For executing the rule learning yourself and evaluating the learned rule, please run the [`Movies_Tutorial_IdentityResolution_Step04`](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/Movies_Tutorial_IdentityResolution_Step04.java) file.
+For executing the rule learning yourself and evaluating the learned rule, please run the [`Movies_Tutorial_IdentityResolution_Step05`](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/Movies_Tutorial_IdentityResolution_Step05.java) file.
 
 ## Using Blocking to Reduce the Runtime
 
