@@ -367,7 +367,7 @@ Given 0.5/0.5 weighting of the two comparators, the low date similarity leads to
 For executing the identity resolution including extended logging and debug reporting yourself, please run the [`Movies_Tutorial_IdentityResolution_Step02`](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/Movies_Tutorial_IdentityResolution_Step02.java) class.
 After running the code, you find the debug file in the folder `usecase/movie/output/`.
 
-## Adjusting weights of the Matching Rule
+## Adjusting Weights of the Matching Rule
 
 Our error analysis has shown us that we have a problem with the weights that are used to aggregate the similarity scores.
 Therefore, we decide to reduce the weight of the [`MovieDateComparator2Years`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/MovieDateComparator10Years.java) to 0.3 and to increase the weight of the [`MovieTitleComparatorJaccard`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/MovieTitleComparatorJaccard.java) to 0.7. 
@@ -424,7 +424,7 @@ Recall: 	0.8723
 F1: 		0.9318
 ```
 
-To execute the identity resolution with the changed comparators, please run the [`Movies_Tutorial_IdentityResolution_Step04`](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/Movies_Tutorial_IdentityResolution_Step04.java) class.
+To execute the identity resolution with the changed comparators, please run the [`Movies_Tutorial_IdentityResolution_Step04`](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/Movies_Tutorial_IdentityResolution_Step04.java) class. More information about [handling missing values](IdentityResolution#linear-combination-matching-rule-with-penalty).
 
 
 ## Learning a Matching Rule
