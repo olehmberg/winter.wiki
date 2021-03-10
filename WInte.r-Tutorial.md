@@ -395,9 +395,9 @@ F1: 		0.9011
 For more details on the result logging for matching rules, please visit the [wiki page on result logging](Event-and-Result-Logging).
 To execute the identity resolution with the changed comparators, please run the [`Movies_Tutorial_IdentityResolution_Step03`](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/Movies_Tutorial_IdentityResolution_Step03.java) class.
 
-## Deal with Missing Values
+## Dealing with Missing Values
 
-During data profiling we see that the attribute actors of both data sets has a lot of missing values.
+During data profiling we notice that the attribute actors has a lot of missing values in both data sets.
 Despite the missing values the attribute actors can be beneficial if the attribute is filled.
 We decide to add the comparator [`MovieActorMissingValueComparator`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/MovieActorMissingValueComparator.java) with a weight of 0.1 and decrease the weight of the [`MovieTitleComparatorJaccard`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/MovieTitleComparatorJaccard.java) to 0.6.
 To deal with missing values we use the [`LinearCombinationMatchingRuleWithPenalty`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/LinearCombinationMatchingRuleWithPenalty.java) instead of the [`LinearCombinationMatchingRule`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/matching/rules/LinearCombinationMatchingRule.java).
