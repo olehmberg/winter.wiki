@@ -3,14 +3,15 @@ The goal of identity resolution (also known as data matching or record linkage) 
 Data fusion methods merge all records which describe the same real-world entity into a single, consolidated record while resolving data conflicts.
 
 The tutorial explains the usage of WInte.r along the use case of integrating data about movies. 
-The goal is to integrate the two datasets [Actors](https://github.com/olehmberg/winter/blob/master/winter-usecases/usecase/movie/input/actors.xml) and [Academy awards](https://github.com/olehmberg/winter/blob/master/winter-usecases/usecase/movie/input/academy_awards.xml)) into a single, duplicate-free dataset containing comprehensive descriptions of all movies. 
+The goal is to integrate the two datasets [Actors](https://github.com/olehmberg/winter/blob/master/winter-usecases/usecase/movie/input/actors.xml) and [Academy awards](https://github.com/olehmberg/winter/blob/master/winter-usecases/usecase/movie/input/academy_awards.xml) into a single, duplicate-free dataset containing comprehensive descriptions of all movies. 
 The complete source code of the tutorial is found in the folder [use case / movies](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies).
 
 The tutorial is structured as follows:
 
-1. [Overview of the Datasets](#overview-of-the-datasets)
-2. [Define Data Model and Load Data](#define-data-model-and-load-data)
-3. [Identity Resolution](#identity-resolution)
+1. [Running the Tutorial Code](#running-the-tutorial-code)
+2. [Overview of the Datasets](#overview-of-the-datasets)
+3. [Define Data Model and Load Data](#define-data-model-and-load-data)
+4. [Identity Resolution](#identity-resolution)
     1. [Creating a Matching Rule](#creating-a-matching-rule)
     2. [Running the Identity Resolution](#running-the-identity-resolution)
 	3. [Creating a Gold Standard for Identity Resolution](#creating-a-gold-standard-for-identity-resolution)
@@ -18,7 +19,7 @@ The tutorial is structured as follows:
 	5. [Adjusting the Matching Rule](#adjusting-the-matching-rule)
     6. [Learning a Matching Rule](#learning-a-matching-rule)
     7. [Using Blocking to Reduce the Runtime](#using-blocking-to-reduce-the-runtime)
-4. [Data Fusion](#data-fusion)
+5. [Data Fusion](#data-fusion)
     1. [Loading and Inspecting the Data and Correspondences](#loading-and-inspecting-the-data-and-correspondences)
     2. [Creating a Data Fusion Strategy](#creating-a-data-fusion-strategy)
     3. [Creating a Gold Standard for Data Fusion](#creating-a-gold-standard-for-data-fusion)
