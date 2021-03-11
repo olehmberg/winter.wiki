@@ -186,11 +186,14 @@ For the result log on record level the attribute level log is grouped by record.
 The fused record is identified by the *RecordIDS* of the individual records.
 For each attribute the *Consistency* and *Values* are provided.
 To evaluate a complete record, the *AverageConsistency* across all attributes is calculated.
+Fused records with a low *AverageConsistency* indicate that multiple conflicts are unsolved.
+The truth record of these fused records is a good candidate to improve the gold standard for data fusion.
+After checking the correct values via an external source, this record can be added to the gold standard for data fusion.
 
 | RecordIDS                     | AverageConsistency | Title-Consistency | Title-Values                     | Actors-Consistency | Actors-Values                                                                                                | Director-Consistency | Director-Values   | Date-Consistency | Date-Values                          |
 |-------------------------------|--------------------|-------------------|----------------------------------|--------------------|--------------------------------------------------------------------------------------------------------------|----------------------|-------------------|------------------|--------------------------------------|
-| academy_awards_4207+actors_10 | 0.75               | 1                 | {The Good Earth, The Good Earth} | 1                  | {\[\[Actor: Luise Rainer / null / null\]\],\[\[Actor: Luise Rainer /   1910-01-01T00:00 / Germany\]\]}    | 1                    | {Sidney Franklin} | 0                | {1937-01-01T00:00,1938-01-01T00:00} |
-| academy_awards_4020+actors_13 | 0.75               | 1                 | {Kitty Foyle, Kitty Foyle}       | 1                  | {\[\[Actor: Ginger Rogers / null / null\]\],\[\[Actor: Ginger Rogers   / 1911-01-01T00:00 / Missouri\]\]} | 1                    | {Sam Wood}        | 0                | {1940-01-01T00:00,1941-01-01T00:00} |
+| academy_awards_4207+actors_10 | 0.75               | 1                 | {The Good Earth, The Good Earth} | 1                  | {\[\[Actor: Luise Rainer / null / null\]\],\[\[Actor: Luise Rainer /   1910-01-01T00:00 / Germany\]\]}       | 1                    | {Sidney Franklin} | 0                | {1937-01-01T00:00,1938-01-01T00:00} |
+| academy_awards_3624+actors_17 | 0.25               | 1                 | {Gaslight, Gaslight}             | 0                  | {\[\[Actor: Charles Boyer / null / null\]\],\[\[Actor: Ingrid Bergman   / 1915-01-01T00:00 / Sweden\]\]}     | 0                    | {}                | 0                | {1944-01-01T00:00,1945-01-01T00:00} |
 
 **Before adding different attribute fusers to the fusion strategy** and running the data fusion, the user has to activate this feature by trigger the method `activateDebugReport()`. As inputs the method needs a path to the designated log file and a maximum size of the log to prevent a buffer overflow.
 
