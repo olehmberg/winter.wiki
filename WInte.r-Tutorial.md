@@ -367,7 +367,7 @@ Given 0.5/0.5 weighting of the two comparators, the low date similarity leads to
 For executing the identity resolution including extended logging and debug reporting yourself, please run the [`Movies_Tutorial_IdentityResolution_Step02`](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/Movies_Tutorial_IdentityResolution_Step02.java) class.
 After running the code, you find the debug file in the folder `usecase/movie/output/`.
 
-## Adjusting weights of the Matching Rule
+## Adjusting Weights of the Matching Rule
 
 Our error analysis has shown us that we have a problem with the weights that are used to aggregate the similarity scores.
 Therefore, we decide to reduce the weight of the [`MovieDateComparator2Years`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/MovieDateComparator10Years.java) to 0.3 and to increase the weight of the [`MovieTitleComparatorJaccard`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/MovieTitleComparatorJaccard.java) to 0.7. 
@@ -395,9 +395,9 @@ F1: 		0.9011
 For more details on the result logging for matching rules, please visit the [wiki page on result logging](Event-and-Result-Logging).
 To execute the identity resolution with the changed comparators, please run the [`Movies_Tutorial_IdentityResolution_Step03`](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/Movies_Tutorial_IdentityResolution_Step03.java) class.
 
-## Deal with Missing Values
+## Dealing with Missing Values
 
-During data profiling we see that the attribute actors of both data sets has a lot of missing values.
+During data profiling we notice that the attribute actors has a lot of missing values in both data sets.
 Despite the missing values the attribute actors can be beneficial if the attribute is filled.
 We decide to add the comparator [`MovieActorMissingValueComparator`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/MovieActorMissingValueComparator.java) with a weight of 0.1 and decrease the weight of the [`MovieTitleComparatorJaccard`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/MovieTitleComparatorJaccard.java) to 0.6.
 To deal with missing values we use the [`LinearCombinationMatchingRuleWithPenalty`](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/identityresolution/LinearCombinationMatchingRuleWithPenalty.java) instead of the [`LinearCombinationMatchingRule`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/matching/rules/LinearCombinationMatchingRule.java).
@@ -424,7 +424,7 @@ Recall: 	0.8723
 F1: 		0.9318
 ```
 
-To execute the identity resolution with the changed comparators, please run the [`Movies_Tutorial_IdentityResolution_Step04`](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/Movies_Tutorial_IdentityResolution_Step04.java) class.
+To execute the identity resolution with the changed comparators, please run the [`Movies_Tutorial_IdentityResolution_Step04`](https://github.com/olehmberg/winter/tree/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/Movies_Tutorial_IdentityResolution_Step04.java) class. More information about [handling missing values](IdentityResolution#linear-combination-matching-rule-with-penalty).
 
 
 ## Learning a Matching Rule

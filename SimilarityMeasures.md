@@ -37,7 +37,7 @@ Users can implement any similarity measure by extending this class, but WInte.r 
 
 - **Maximum Of Token Containment**: The class [`MaximumOfTokenContainment`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/string/MaximumOfTokenContainment.java) tokenises strings, calculates the size of intersection of the token sets of both strings divided by the size of the token set of either string, and returns the maximum of both values.
 
-- **TF-IDF Cosine Similarity**: The class [`TFIDFCosineSimilarity`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/string/TFIDFCosineSimilarity.java) tokenises strings based on a user-defined [`TokenGenerator`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/string/generator/TokenGenerator.java), computes the term frequency-inverse document frequencies of the two token sets and calculates then the cosine similarity of the TF-IDF vector spaces. 
+- **TF-IDF Cosine Similarity**: The class [`TFIDFCosineSimilarity`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/string/TFIDFCosineSimilarity.java) tokenises strings based on a user-defined [`TokenGenerator`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/string/generator/TokenGenerator.java), computes the term frequency-inverse document frequencies of the two token sets, and calculates the cosine similarity of the resulting TF-IDF vectors. 
 
 ## Numeric Similarity
 
@@ -59,4 +59,4 @@ Users can implement any similarity measure by extending this class, but WInte.r 
 
 ## Geo Coordinate Similarity
 
-- **Geo Coordinate Similarity**: The class [`GeoCoordinateSimilarity`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/geo/GeoCoordinateSimilarity.java) calculates the similarity of two geo coordinates based on the distance in km between them. If the distance exceeds the maximum distance, the similarity is 0.
+- **Geo Coordinate Similarity**: The class [`GeoCoordinateSimilarity`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/similarity/geo/GeoCoordinateSimilarity.java) calculates the similarity of two geo coordinates based on the distance in kilometers between them. If the distance exceeds the maximum distance, the similarity is 0.

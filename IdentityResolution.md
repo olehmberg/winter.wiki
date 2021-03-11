@@ -85,8 +85,7 @@ The [`LinearCombinationMatchingRuleWithPenalty`](https://github.com/olehmberg/wi
 If the aggregated similarity of the presented correspondence exceeds the defined threshold, the correspondence is seen as a match.
 To calculate the attribute similarities, comparators are added to the matching rule along with an associated weight.
 The [`LinearCombinationMatchingRuleWithPenalty`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/matching/rules/LinearCombinationMatchingRuleWithPenalty.java) can deal with missing values.
-If a comparator reports a missing value to the matching rule, the weights of this comparator are redistributed to all other comparators and the aggregated similarity is reduced by a defined penalty.
-This penalty is assigned to the comparator, when the comparator is added to the matching rule.
+If a comparator reports a missing value to the matching rule, the weights of this comparator are redistributed to all other comparators and the aggregated similarity is reduced by a defined penalty. The penalty accounts for the higher uncertainty of the matching decision, as it is based on a smaller number of attributes due to the missing value. This penalty is assigned to the comparator, when the comparator is added to the matching rule.
 
 ```java
 // create a matching rule
