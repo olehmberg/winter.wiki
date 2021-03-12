@@ -811,7 +811,7 @@ Please run the [`Movies_Tutorial_DataFusion_Step02`](https://github.com/olehmber
 engine.writeRecordGroupsByConsistency(new File("usecase/movie/output/recordGroupConsistencies.csv"), correspondences, null);
 ```
 
-Running the ranking for our movies data tells us that the record cluster containing the movies `academy_awards_3624` and `actors_17` has a very low consistency of only 0.33. 
+Running the ranking for our movies data tells us that the record cluster containing the movies `academy_awards_3624` and `actors_17` has a very low average consistency of only 0.33. 
 
 ```xml
 <movies>
@@ -871,12 +871,15 @@ Thus, we search for the true values and include the record containing the true v
 </movie>
 ```
 
+Another option to analyse record groups based on their average consistency in detail is to consult result logging for data fusion.
+Please refer to the section on [Result Logging for Data Fusion](https://github.com/olehmberg/winter/wiki/Event-and-Result-Logging#data-fusion) for further details.
+
 ## Evaluating the Data Fusion Strategy
 
 Before we can calculate the accuracy of the fused data utilizing our newly created gold standard, we still need to define which values should be considered the same in the evaluation. 
 For instance, population numbers of large cities often differ by a small number of people. 
 Nevertheless, we might want to consider a fused population number of 1,700,023 close enough to the gold standard value of 1,700,000 people in order to count it as correct. 
-WInte.r allows us to define attribute-specific tolerance ranges in the form of [`EvaluationRule`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/datafusion/EvaluationRule.java)s.
+WInte.r allows us to define attribute-specific tolerance ranges in the form of [`EvaluationRules`](https://github.com/olehmberg/winter/blob/master/winter-framework/src/main/java/de/uni_mannheim/informatik/dws/winter/datafusion/EvaluationRule.java).
 
 An example of such a rule is the [TitleEvaluationRule](https://github.com/olehmberg/winter/blob/master/winter-usecases/src/main/java/de/uni_mannheim/informatik/dws/winter/usecase/movies/datafusion/evaluation/TitleEvaluationRule.java), which compares the titles of two movies and returns true, in case their
 similarity based on the Jaccard similarity is 1.0 meaning that it ignores the order of words, but is strict about typos in the words.
@@ -1003,4 +1006,4 @@ Please visit the [wiki page on data fusion](https://github.com/olehmberg/winter/
 ## Feedback about the Tutorial
 
 We hope that you consider this tutorial helpful for getting started with using WInte.r. 
-If you have ideas on how this tutorial could be improved, please send them via email to Oliver Lehmberg (oli@informatik.uni-mannheim.de) and Christian Bizer (chris@informatik.uni-mannheim.de).
+If you have ideas on how this tutorial could be improved, please send them via email to Alexander Brinkmann (alex.brinkmann@informatik.uni-mannheim.de) and Christian Bizer (chris@informatik.uni-mannheim.de).
