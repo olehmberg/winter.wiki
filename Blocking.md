@@ -77,6 +77,7 @@ Recall:     0.8085
 F1:         0.0225
 ```
 
-The displayed Recall is the pairs comleteness you are looking for. 
-The precision can be interpreted as pairs quality, which is a secondary, less relevant measure.
+The recall value is the pairs comleteness you are looking for. 
+
+The precision can be interpreted as pairs quality, which is a secondary less relevant measure.
 
