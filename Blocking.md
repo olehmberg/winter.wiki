@@ -46,9 +46,9 @@ The sorted Neighbourhood method sorts all records by their blocking key and then
 The implementation of the sorted neighbourhood method is provided by the `SortedNeighbourhoodBlocker` class. It implements both the the `SingleDataSetBlocker` and the `CrossDataSetBlocker` interface.
 
 # Blocker Evaluation
-To choose the most suitable blocker it can be evaluate how well/poor the selected blocker filters the candidate pairs.
-For this evaluation blocking needs to be executed on the two data sets first.
-The `MatchingEngine` provides the respective `runBlocking` method.
+The two most important measures for evaluating and comparing blocking methods are reduction ratio and pairs completeness. The reduction ratio measures which fraction of all pairs are filtered out by the blocking method as non-matches. The pairs completeness measures the fraction of the true matches that are still present after blocking and indicates if the blocker incorrectly filters out true matches. Winte.r writes the reduction ratio to the console  when a blocker is executed. In order to measure pairs completeness, you need a gold standard containing true matches. Using this gold standard, you can measure how many matches from the gold standard are contained in the pairs that are produced by the blocker and use this measure as an estimate of pairs completeness. Measuring pairs completeness thus involves: 1. Executing the blocker, 2. evaluating the pairs produced by the blocker against a gold standard. This process is implemented in Winte.r as follows:
+
+1. Executing the blocker by calling the method `runBlocking` of the `MatchingEngine`.
 
 ```java
 // Initialize Matching Engine
@@ -58,7 +58,8 @@ Processable<Correspondence<Movie, Attribute>> correspondences = engine.runBlocki
         dataAcademyAwards, dataActors, null, blocker);
 ```
 
-The blocked pairs are now evaluated on a goldstandard using the `MatchingEvaluator`.
+2. Evaluate the completeness of the blocked pairs
+The blocked pairs e.g. `correspondences` are now evaluated against a goldstandard using the `MatchingEvaluator`.
 To learn more about how to construct such a goldstandard for matching please refer to the article on general [evaluation](https://github.com/olehmberg/winter/wiki/Evaluation).
 
 ```java
@@ -76,5 +77,6 @@ Recall:     0.8085
 F1:         0.0225
 ```
 
-In the context of blocking precision is referred to as pairs quality and recall is referred to as pairs completeness.
+The displayed Recall is the pairs comleteness you are looking for. 
+The precision can be interpreted as pairs quality, which is a secondary, less relevant measure.
 
