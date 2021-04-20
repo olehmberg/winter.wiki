@@ -44,3 +44,37 @@ Spirited Away <-> Spirited Away (1,0)
 ## Sorted Neighbourhood method
 The sorted Neighbourhood method sorts all records by their blocking key and then compares all records within a specified window size.
 The implementation of the sorted neighbourhood method is provided by the `SortedNeighbourhoodBlocker` class. It implements both the the `SingleDataSetBlocker` and the `CrossDataSetBlocker` interface.
+
+# Blocker Evaluation
+To choose the most suitable blocker it can be evaluate how well/poor the selected blocker filters the candidate pairs.
+For this evaluation blocking needs to be executed on the two data sets first.
+The `MatchingEngine` provides the respective `runBlocking` method.
+
+```java
+// Initialize Matching Engine
+MatchingEngine<Movie, Attribute> engine = new MatchingEngine<>();
+// Execute blocking
+Processable<Correspondence<Movie, Attribute>> correspondences = engine.runBlocking(
+        dataAcademyAwards, dataActors, null, blocker);
+```
+
+The blocked pairs are now evaluated on a goldstandard using the `MatchingEvaluator`.
+To learn more about how to construct such a goldstandard for matching please refer to the article on general [evaluation](https://github.com/olehmberg/winter/wiki/Evaluation).
+
+```java
+// Evaluate result
+MatchingEvaluator<Movie, Attribute> evaluator = new MatchingEvaluator<Movie, Attribute>();
+Performance perfTest = evaluator.evaluateMatching(correspondences.get(), gsTest);
+```
+
+The results of the evaluation are printed to the console.
+
+```
+Academy Awards <-> Actors
+Precision:  0.0114
+Recall:     0.8085
+F1:         0.0225
+```
+
+In the context of blocking precision is referred to as pairs quality and recall is referred to as pairs completeness.
+
